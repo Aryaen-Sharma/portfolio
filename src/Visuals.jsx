@@ -44,7 +44,7 @@ export function PidPlot({ compact = false }) {
   const [ref, seen] = useInView();
   return (
     <figure className={`pid${seen ? " is-on" : ""}${compact ? " pid--compact" : ""}`} ref={ref}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Step response: untuned gains oscillate, tuned gains settle without overshoot">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustration of the step response: untuned gains oscillate, tuned gains settle without overshoot">
         {[0, 0.5, 1].map((v) => (
           <g key={v}>
             <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="pid__grid" />
@@ -60,7 +60,7 @@ export function PidPlot({ compact = false }) {
           time →
         </text>
         <text x={PAD.l} y={H - 10} className="pid__tick">
-          wheel velocity / target
+          wheel velocity / target (illustration)
         </text>
       </svg>
       <figcaption>

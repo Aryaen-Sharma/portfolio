@@ -28,7 +28,7 @@ export const software = [
     blurb:
       "A full-stack issue tracker with JWT auth and role-based permissions. Admin-only rules are enforced in the API rather than the UI, and the tests call the endpoints directly to check that a regular user gets a 403 and can't get around the rule with a PATCH.",
     points: [
-      "21 pytest API tests, plus Playwright E2E tests in a real browser",
+      "225 pytest tests, plus Playwright E2E tests in a real browser",
       "Every query is scoped to the logged-in user, with a test for it",
       "Status changes update optimistically and roll back if the request fails",
     ],
@@ -40,7 +40,7 @@ export const software = [
       video: "media/issue-demo.mp4",
     },
     links: {
-      live: "https://issue-tracker-sharm4.vercel.app",
+      live: "https://issue-tracker-lime-seven.vercel.app",
       code: "https://github.com/Aryaen-Sharma/IssueTracker",
     },
     detail: {
@@ -73,7 +73,7 @@ export const software = [
         {
           heading: "Testing",
           points: [
-            "21 pytest tests cover auth, CRUD, pagination, comments, stats, data isolation between users, and the admin rule. They run against a separate test database",
+            "225 pytest tests cover auth, CRUD, pagination, comments, stats, data isolation between users, and the admin rule. They run against a separate test database",
             "Playwright drives a real browser through signup, creating an issue, the protected-delete rule, and the stats page. It starts and stops both servers itself",
           ],
         },
@@ -159,7 +159,7 @@ export const software = [
       demo: "https://youtu.be/lKyS9E_ZGrA",
     },
     detail: {
-      role: "Hackathon team project",
+      role: "Hackathon team project · I worked on the React app, the weather and Gemini API calls, and the Docker setup",
       intro:
         "You enter a city and the machinery you have, and SnowSmart turns the current weather into a snow-clearing plan.",
       gallery: [
@@ -501,7 +501,7 @@ export const experience = [
     company: "Enginess",
     role: "Software Developer (Co-op)",
     period: "May – Aug 2026",
-    place: "Toronto, ON",
+    place: "Richmond Hill, ON",
     summary: "Built the end-to-end test suite for CarJiffy, a consumer car-buying platform.",
     points: [
       "Wrote CarJiffy's frontend E2E suite from scratch: **150 Playwright tests** across **42 modules**, covering the consumer site and its admin portal",
@@ -548,7 +548,7 @@ export const experience = [
   {
     id: "cgi",
     company: "CGI",
-    role: "Store Support (Summer job)",
+    role: "IT Consultant Intern",
     period: "Jul – Aug 2024",
     place: "Mississauga, ON",
     note: "Before university",

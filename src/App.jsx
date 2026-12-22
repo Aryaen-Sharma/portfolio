@@ -161,8 +161,8 @@ function Hero() {
         <h1>Aryaen Sharma</h1>
         <p className="hero__school">{profile.school}</p>
         <p className="hero__lede">
-          Three software co-ops so far, at Enginess and twice at Bell, mostly backend work and test
-          automation. Before that, five seasons of competitive VEX robotics, and I still build
+          Three software co-ops so far, at Enginess and twice at Bell, mostly test automation and
+          API work. Before that, five seasons of competitive VEX robotics, and I still build
           robotics projects on the side.
         </p>
         <div className="hero__cta">
@@ -764,7 +764,7 @@ function Job({ e, open, onToggle }) {
 }
 
 function ExperiencePage({ target }) {
-  const [open, setOpen] = useState(() => new Set(target ? [target] : []));
+  const [open, setOpen] = useState(() => new Set(["enginess", "bell-2", "bell-1", target]));
   useEffect(() => {
     if (target) setOpen((s) => new Set(s).add(target));
   }, [target]);
@@ -777,7 +777,7 @@ function ExperiencePage({ target }) {
   const allOpen = experience.every((e) => !e.points || open.has(e.id));
   return (
     <>
-      <PageHead title="Experience" sub="Three co-op terms so far. Click a role for the details.">
+      <PageHead title="Experience" sub="Three co-op terms so far.">
         <button
           className="link page-head__toggle"
           onClick={() => setOpen(allOpen ? new Set() : new Set(experience.map((e) => e.id)))}
