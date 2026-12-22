@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import SandTable from "./SandTable.jsx";
 import { PidPlot, VexSeasons } from "./Visuals.jsx";
@@ -62,7 +62,7 @@ function useRoute() {
   }, []);
   useEffect(() => {
     if (!route.target) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
     const go = () => {
@@ -398,12 +398,11 @@ function ProjectsPage({ tab }) {
   return (
     <>
       <PageHead title="Projects" sub={TAB_INFO[tab].sub}>
-        <div className="tabs" role="tablist" aria-label="Project area">
+        <nav className="tabs" aria-label="Project area">
           {Object.keys(TABS).map((k) => (
             <a
               key={k}
-              role="tab"
-              aria-selected={k === tab}
+              aria-current={k === tab ? "page" : undefined}
               className={k === tab ? "is-on" : ""}
               href={`#/projects/${k}`}
             >
@@ -411,9 +410,9 @@ function ProjectsPage({ tab }) {
               <span>{TABS[k].length}</span>
             </a>
           ))}
-        </div>
+        </nav>
       </PageHead>
-      <div className="grid" key={tab} role="tabpanel">
+      <div className="grid" key={tab}>
         {TABS[tab].map((p) => (
           <ProjectCard key={p.slug} p={p} tab={tab} onOpen={open} />
         ))}
@@ -431,18 +430,18 @@ function ProjectsPage({ tab }) {
 
 function useLightbox() {
   const [shot, setShot] = useState(null);
+  const ref = useRef(null);
+  const close = () => ref.current.close();
   useEffect(() => {
     if (!shot) return;
-    const on = (e) => e.key === "Escape" && setShot(null);
-    document.addEventListener("keydown", on);
+    if (!ref.current.open) ref.current.showModal();
     document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", on);
       document.body.style.overflow = "";
     };
   }, [shot]);
   const box = shot && createPortal(
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label={shot.caption} onClick={() => setShot(null)}>
+    <dialog ref={ref} className="lightbox" aria-label={shot.caption} onClick={close} onClose={() => setShot(null)}>
       <figure onClick={(e) => e.stopPropagation()}>
         {shot.video ? (
           <video src={`${BASE}${shot.fullSrc || shot.src}`} controls autoPlay playsInline />
@@ -451,10 +450,10 @@ function useLightbox() {
         )}
         <figcaption>{shot.caption}</figcaption>
       </figure>
-      <button className="lightbox__close" onClick={() => setShot(null)} aria-label="Close">
+      <button className="lightbox__close" onClick={close} aria-label="Close">
         ✕
       </button>
-    </div>,
+    </dialog>,
     document.body
   );
   return [setShot, box];
@@ -506,7 +505,7 @@ function Section({ s, onOpen }) {
 }
 
 function Seasons({ onOpen }) {
-  const [active, setActive] = useState(vexSeasons[vexSeasons.length - 1].id);
+  const [active, setActive] = useState(vexSeasons[0].id);
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),

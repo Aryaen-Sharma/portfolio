@@ -86,7 +86,7 @@ const SEASONS = [
 ];
 
 export function VexSeasons() {
-  const [ref, seen] = useInView();
+  const [ref, seen] = useInView(0.1);
   return (
     <div className={`vex${seen ? " is-on" : ""}`} ref={ref}>
       <div className="vex__stage">
