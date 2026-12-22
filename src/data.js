@@ -6,6 +6,11 @@ export const profile = {
   githubHandle: "Aryaen-Sharma",
   linkedin: "https://linkedin.com/in/aryaen-sharma",
   linkedinHandle: "in/aryaen-sharma",
+  // Built by tools/site_resumes.py in my resume repo, so don't edit the PDFs here.
+  resumes: [
+    { label: "Software resume", file: "resume/Aryaen-Sharma-Software-Resume.pdf" },
+    { label: "Robotics resume", file: "resume/Aryaen-Sharma-Robotics-Resume.pdf" },
+  ],
   next: {
     company: "Super.com",
     role: "Software Engineering Intern, Product (Full Stack)",

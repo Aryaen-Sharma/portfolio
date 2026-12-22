@@ -235,6 +235,9 @@ video {
   margin-top: 32px;
   animation: rise 0.9s 0.24s var(--ease) both;
 }
+.hero__cta + .hero__cta {
+  margin-top: 10px;
+}
 .hero__art {
   animation: fade 1.2s 0.15s var(--ease) both;
 }

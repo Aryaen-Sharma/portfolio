@@ -179,6 +179,14 @@ function Hero() {
             <LinkedInIcon />
           </a>
         </div>
+        <div className="hero__cta">
+          {profile.resumes.map((r) => (
+            <a key={r.file} className="btn" href={`${BASE}${r.file}`} target="_blank" rel="noreferrer">
+              {r.label}
+              <Arrow />
+            </a>
+          ))}
+        </div>
       </div>
       <div className="hero__art">
         <SandTable />
@@ -809,6 +817,7 @@ function Contact() {
     { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
     { label: "LinkedIn", value: profile.linkedinHandle, href: profile.linkedin, ext: true },
     { label: "GitHub", value: profile.githubHandle, href: profile.github, ext: true },
+    ...profile.resumes.map((r) => ({ label: r.label, value: r.label, href: `${BASE}${r.file}`, ext: true })),
   ];
   return (
     <footer className="contact" id="contact" data-reveal>
