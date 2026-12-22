@@ -81,6 +81,13 @@ function useRoute() {
   return route;
 }
 
+function pageTitle(route) {
+  if (route.slug) return TABS[route.tab].find((p) => p.slug === route.slug).name;
+  if (route.page === "projects") return `${TAB_INFO[route.tab].label} projects`;
+  if (route.page === "experience") return "Experience";
+  return null;
+}
+
 function useReveal() {
   useEffect(() => {
     const seen = new WeakSet();
@@ -831,6 +838,10 @@ function Contact() {
 export default function App() {
   const route = useRoute();
   useReveal();
+  const title = pageTitle(route);
+  useEffect(() => {
+    document.title = title ? `${title} · Aryaen Sharma` : "Aryaen Sharma · Software & Robotics";
+  }, [title]);
   return (
     <>
       <Nav page={route.page} />
