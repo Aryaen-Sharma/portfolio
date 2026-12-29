@@ -1222,6 +1222,13 @@ video {
   aspect-ratio: auto;
   object-fit: contain;
 }
+.shotfig--whole .shotfig__btn {
+  height: auto;
+}
+.gallery .shotfig--whole .shotfig__btn img {
+  height: auto;
+  aspect-ratio: auto;
+}
 .detail__pair .shotfig__btn img {
   aspect-ratio: 1;
 }
@@ -1990,7 +1997,13 @@ video {
   .skills {
     grid-template-columns: 1fr;
   }
+  .tabs {
+    gap: 2px;
+  }
   .tabs a {
-    padding: 9px 14px;
+    gap: 5px;
+    padding: 9px 10px;
+    font-size: 0.84rem;
+    white-space: nowrap;
   }
 }

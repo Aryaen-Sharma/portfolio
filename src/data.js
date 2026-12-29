@@ -92,80 +92,6 @@ export const software = [
     },
   },
   {
-    slug: "lelift",
-    name: "LeLift",
-    kind: "Web + Android app",
-    year: "2026",
-    blurb:
-      "A lifting tracker I made for me and a few friends. It works with no signal at the gym, syncs between phones, and pulls watch workouts from Samsung Health.",
-    stack: ["React", "TypeScript", "Hono", "Postgres", "Kotlin", "Playwright"],
-    media: { type: "image", src: "media/lelift-card.webp", alt: "Three LeLift screens: the next workout, logging a set, and the training calendar" },
-    links: {},
-    detail: {
-      role: "Personal project · I decided what it does and how it should work, and test it in my own workouts. Most of the code was written with AI coding tools",
-      intro:
-        "I wanted a gym app where logging a set takes one tap, even with no signal. It's invite-only, so there's no public demo. The screenshots use made-up data.",
-      gallery: [
-        { src: "media/lelift-card.webp", caption: "The next workout, logging a set with last time's numbers filled in, and the training calendar" },
-      ],
-      sections: [
-        {
-          heading: "How it's built",
-          points: [
-            "Every tap saves on the phone first (IndexedDB) and syncs later, so it works offline",
-            "React and TypeScript on the front, a Hono API with Postgres behind it, hosted on Vercel",
-            "A small Kotlin Android app opens the site full screen and reads weight, heart rate and calories through Health Connect",
-          ],
-        },
-        {
-          heading: "Testing",
-          points: [
-            "498 unit and server tests, and 306 Playwright tests at phone size",
-            "A stress test lets three phones change the same workouts with dropped requests and server errors, then checks that all three end up the same",
-          ],
-        },
-      ],
-    },
-  },
-  {
-    slug: "razer-lite",
-    name: "Razer Lite",
-    kind: "Windows app",
-    year: "2026",
-    blurb:
-      "A small replacement for Razer Synapse. It runs my keyboard and mouse: key binds, macros, DPI and lighting. In the background it uses about 6 MB of memory, where Synapse used about 900 MB.",
-    stack: ["Rust", "Win32 API", "USB HID", "egui"],
-    media: { type: "image", src: "media/razer-lights.webp", alt: "Razer Lite lighting page with a live picture of the keyboard and mouse" },
-    links: {},
-    detail: {
-      role: "Personal project · I decided what it does, and use it every day on my own keyboard and mouse. Most of the code was written with AI coding tools",
-      intro:
-        "Synapse kept using memory and CPU all day just to run my lights and a few key binds, so I replaced it with something that only does what I need.",
-      gallery: [
-        { src: "media/razer-lights.webp", caption: "Lighting: layers and colours, with a live picture of the devices" },
-        { src: "media/razer-keys.webp", caption: "Click a key and pick what it does, alone or with Fn" },
-        { src: "media/razer-mouse.webp", caption: "Mouse: buttons, DPI steps and polling rate" },
-      ],
-      sections: [
-        {
-          heading: "How it works",
-          points: [
-            "Talks to the keyboard and mouse directly over USB HID, following the messages documented by the OpenRazer project",
-            "Low-level Windows hooks catch key presses, and raw input tells the Razer devices apart from the laptop's own keyboard",
-            "The settings window is a separate program, so its memory is only used while it's open",
-          ],
-        },
-        {
-          heading: "Testing",
-          points: [
-            "184 automated tests, including pretend devices that get plugged in and unplugged in random order",
-            "Only my own BlackWidow and DeathAdder Elite were tried for real. Other mice follow the OpenRazer documentation",
-          ],
-        },
-      ],
-    },
-  },
-  {
     slug: "readable",
     name: "ReadAble",
     kind: "Ignition Hacks 2024 · Team",
@@ -409,6 +335,83 @@ export const robotics = [
       intro:
         "Every season has a new game, so every season is a new robot. Each one went through several rebuilds: we tested a subsystem, measured it, and replaced it when the numbers said it wasn't good enough.",
       seasons: true,
+    },
+  },
+];
+
+export const vibe = [
+  {
+    slug: "lelift",
+    name: "LeLift",
+    kind: "Vibe-coded · Web + Android app",
+    year: "2026",
+    blurb:
+      "A lifting tracker for me and a few friends. It works with no signal at the gym, syncs between phones, and pulls watch workouts from Samsung Health.",
+    stack: ["React", "TypeScript", "Hono", "Postgres", "Kotlin", "Playwright"],
+    media: { type: "image", src: "media/lelift-card.webp", alt: "Three LeLift screens: the next workout, logging a set, and the training calendar" },
+    links: {},
+    detail: {
+      role: "Personal project · I decided what it does and how it should work, and test it in my own workouts. Most of the code was written with AI coding tools",
+      intro:
+        "I wanted a gym app where logging a set takes one tap, even with no signal. It's invite-only, so there's no public demo. The screenshots use made-up data.",
+      gallery: [
+        { src: "media/lelift-card.webp", caption: "The next workout, logging a set with last time's numbers filled in, and the training calendar" },
+      ],
+      sections: [
+        {
+          heading: "How it's built",
+          points: [
+            "Every tap saves on the phone first (IndexedDB) and syncs later, so it works offline",
+            "React and TypeScript on the front, a Hono API with Postgres behind it, hosted on Vercel",
+            "A small Kotlin Android app opens the site full screen and reads weight, heart rate and calories through Health Connect",
+          ],
+        },
+        {
+          heading: "Testing",
+          points: [
+            "498 unit and server tests, and 306 Playwright tests at phone size",
+            "A stress test lets three phones change the same workouts with dropped requests and server errors, then checks that all three end up the same",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "razer-lite",
+    name: "Razer Lite",
+    kind: "Vibe-coded · Windows app",
+    year: "2026",
+    blurb:
+      "A small replacement for Razer Synapse. It runs my keyboard and mouse: key binds, macros, DPI and lighting. In the background it uses about 6 MB of memory, where Synapse used about 900 MB.",
+    stack: ["Rust", "Win32 API", "USB HID", "egui"],
+    media: { type: "image", src: "media/razer-lights.webp", alt: "Razer Lite lighting page with a live picture of the keyboard and mouse" },
+    links: {},
+    detail: {
+      role: "Personal project · I decided what it does, and use it every day on my own keyboard and mouse. Most of the code was written with AI coding tools",
+      intro:
+        "Synapse kept using memory and CPU all day just to run my lights and a few key binds, so I replaced it with something that only does what I need.",
+      gallery: [
+        { src: "media/razer-lights.webp", whole: true, caption: "Lighting: layers and colours, with a live picture of the devices" },
+        { src: "media/razer-keys.webp", whole: true, caption: "Click a key and pick what it does, alone or with Fn" },
+        { src: "media/razer-mouse.webp", whole: true, caption: "Mouse: buttons, DPI steps and polling rate" },
+      ],
+      sections: [
+        {
+          heading: "How it works",
+          points: [
+            "Talks to the keyboard and mouse directly over USB HID, following the messages documented by the OpenRazer project",
+            "Low-level Windows hooks catch key presses, and raw input tells the Razer devices apart from the laptop's own keyboard",
+            "The settings window is a separate program, so its memory is only used while it's open",
+          ],
+        },
+        {
+          heading: "Testing",
+          points: [
+            "184 automated tests, including pretend devices that get plugged in and unplugged in random order",
+            "Only my own BlackWidow and DeathAdder Elite were tried for real. Other mice follow the OpenRazer documentation",
+          ],
+        },
+      ],
     },
   },
 ];

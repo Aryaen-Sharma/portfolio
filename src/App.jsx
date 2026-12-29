@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import SandTable from "./SandTable.jsx";
 import { PidPlot, VexSeasons } from "./Visuals.jsx";
-import { profile, software, robotics, experience, highlights, skills, vexSeasons, vexAwards } from "./data.js";
+import { profile, software, robotics, vibe, experience, highlights, skills, vexSeasons, vexAwards } from "./data.js";
 
 const BASE = import.meta.env.BASE_URL;
-const TABS = { software, robotics };
+const TABS = { software, robotics, vibe };
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -403,18 +403,20 @@ function PageHead({ title, sub, children }) {
 }
 
 const TAB_INFO = {
-  software: { label: "Software", sub: "Full-stack apps, a Windows app and computer vision. Team projects are marked." },
+  software: { label: "Software", sub: "Full-stack apps and computer vision. Team projects are marked." },
   robotics: { label: "Robotics", sub: "Control systems, embedded hardware, and five seasons of competition robots." },
+  vibe: { label: "Vibe-coded", sub: "Apps I planned and tested for my own use. AI wrote most of the code." },
 };
 
 function ProjectsPage({ tab }) {
-  const other = tab === "software" ? "robotics" : "software";
+  const tabs = Object.keys(TABS);
+  const other = tabs[(tabs.indexOf(tab) + 1) % tabs.length];
   const [open, box] = useLightbox();
   return (
     <>
       <PageHead title="Projects" sub={TAB_INFO[tab].sub}>
         <nav className="tabs" aria-label="Project area">
-          {Object.keys(TABS).map((k) => (
+          {tabs.map((k) => (
             <a
               key={k}
               aria-current={k === tab ? "page" : undefined}
@@ -476,7 +478,7 @@ function useLightbox() {
 
 function Shot({ s, onOpen, className = "" }) {
   return (
-    <figure className={`shotfig ${className}`}>
+    <figure className={`shotfig ${s.whole ? "shotfig--whole" : ""} ${className}`}>
       <button className="shotfig__btn" onClick={() => onOpen(s)} aria-label={`Enlarge: ${s.caption}`}>
         <img src={`${BASE}${s.src}`} alt={s.caption} loading="lazy" />
       </button>
