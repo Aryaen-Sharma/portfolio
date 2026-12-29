@@ -403,7 +403,7 @@ function PageHead({ title, sub, children }) {
 }
 
 const TAB_INFO = {
-  software: { label: "Software", sub: "Full-stack apps and computer vision. Team projects are marked." },
+  software: { label: "Software", sub: "Full-stack apps, a Windows app and computer vision. Team projects are marked." },
   robotics: { label: "Robotics", sub: "Control systems, embedded hardware, and five seasons of competition robots." },
 };
 
