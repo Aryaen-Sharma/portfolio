@@ -365,12 +365,12 @@ export const vexSeasons = [
       "Brampton qualifier: 13th, 5–1, **Judges Award**, round of 16",
     ],
     photos: [
-      { src: "media/vex/tt-compact.jpg", caption: "Fully compacted, with the tray and intakes folded in" },
-      { src: "media/vex/tt-side.jpg", caption: "Side view: the tray, the compound gear reduction and our 1104D plate" },
-      { src: "media/vex/tt-stack.jpg", caption: "Seven cubes on the tray, ready to tilt" },
-      { src: "media/vex/tt-score.jpg", caption: "Tray tilted up to place a stack" },
-      { src: "media/vex/tt-judges.jpg", caption: "The Judges Award from our second event" },
-      { src: "media/vex/tt-cad.jpg", caption: "Our first CAD model: the drive base" },
+      { src: "media/vex/tt-compact.webp", caption: "Fully compacted, with the tray and intakes folded in" },
+      { src: "media/vex/tt-side.webp", caption: "Side view: the tray, the compound gear reduction and our 1104D plate" },
+      { src: "media/vex/tt-stack.webp", caption: "Seven cubes on the tray, ready to tilt" },
+      { src: "media/vex/tt-score.webp", caption: "Tray tilted up to place a stack" },
+      { src: "media/vex/tt-judges.webp", caption: "The Judges Award from our second event" },
+      { src: "media/vex/tt-cad.webp", caption: "Our first CAD model: the drive base" },
     ],
   },
   {
@@ -387,8 +387,8 @@ export const vexSeasons = [
       "Best combined skills score: 170 (117 driver + 53 programming), 4th at that event",
     ],
     photos: [
-      { src: "media/vex/cu-robot.jpg", caption: "The Change Up robot, with the ball conveyor running up the back" },
-      { src: "media/vex/cu-robot-front.jpg", caption: "Front view: intake rollers and the scoring hopper" },
+      { src: "media/vex/cu-robot.webp", caption: "The Change Up robot, with the ball conveyor running up the back" },
+      { src: "media/vex/cu-robot-front.webp", caption: "Front view: intake rollers and the scoring hopper" },
     ],
   },
   {
@@ -405,8 +405,8 @@ export const vexSeasons = [
       "Won the round of 16 157–48, lost in the quarter-finals",
     ],
     photos: [
-      { src: "media/vex/tp-field.jpg", caption: "On the field at an Ontario event" },
-      { src: "media/vex/tp-robot.jpg", caption: "Building the scoring arm and intake" },
+      { src: "media/vex/tp-field.webp", caption: "On the field at an Ontario event" },
+      { src: "media/vex/tp-robot.webp", caption: "Building the scoring arm and intake" },
     ],
   },
   {
@@ -427,12 +427,12 @@ export const vexSeasons = [
       "**2023 VEX World Championship**, Dallas: Math division, 5–5, round of 16",
     ],
     photos: [
-      { src: "media/vex/su-1104x.jpg", caption: "1104X, the flywheel robot we took to Worlds" },
+      { src: "media/vex/su-1104x.webp", caption: "1104X, the flywheel robot we took to Worlds" },
       { src: "media/vex/su-intake.webp", fullSrc: "media/vex/su-intake-portrait.webp", caption: "Driving over a line of discs and pulling them in", clip: true },
-      { src: "media/vex/su-rear.jpg", caption: "Back view, with the endgame string launcher coiled on top" },
-      { src: "media/vex/su-event.jpg", caption: "At the Brampton qualifier in February, the one we won" },
-      { src: "media/vex/su-comp.jpg", caption: "Working on the flywheel and gearing between matches" },
-      { src: "media/vex/su-chassis.jpg", caption: "Top-down view of the disc indexer with a disc loaded" },
+      { src: "media/vex/su-rear.webp", caption: "Back view, with the endgame string launcher coiled on top" },
+      { src: "media/vex/su-event.webp", caption: "At the Brampton qualifier in February, the one we won" },
+      { src: "media/vex/su-comp.webp", caption: "Working on the flywheel and gearing between matches" },
+      { src: "media/vex/su-chassis.webp", caption: "Top-down view of the disc indexer with a disc loaded" },
     ],
   },
   {
@@ -464,15 +464,15 @@ export const vexSeasons = [
       "Ontario Provincials: 322 combined skills, out in the round of 16",
     ],
     photos: [
-      { src: "media/vex/ou-hero.jpg", caption: "1104D at Ontario Provincials: flex-wheel intake, pneumatic tank, and wedge skirts" },
-      { src: "media/vex/ou-launch.jpg", caption: "At the elevation bar during the LAUNCH Signature Event in Cleveland" },
-      { src: "media/vex/ou-awards.jpg", caption: "Excellence Award and Robot Skills Champion trophies next to 1104D, Sudbury 2024" },
+      { src: "media/vex/ou-hero.webp", caption: "1104D at Ontario Provincials: flex-wheel intake, pneumatic tank, and wedge skirts" },
+      { src: "media/vex/ou-launch.webp", caption: "At the elevation bar during the LAUNCH Signature Event in Cleveland" },
+      { src: "media/vex/ou-awards.webp", caption: "Excellence Award and Robot Skills Champion trophies next to 1104D, Sudbury 2024" },
       { src: "media/vex/ou-run.webp", fullSrc: "media/vex/ou-run-portrait.webp", caption: "Full-field practice run: intaking across the field and popping both pneumatic wings to score", clip: true },
       { src: "media/vex/ou-push.webp", caption: "Rapid-firing triballs across the field during match-load testing", clip: true },
-      { src: "media/vex/ou-teams.jpg", caption: "In the pits alongside our sister team, 1104X" },
-      { src: "media/vex/ou-front.jpg", caption: "6-motor 450 rpm drivetrain and C-channel belly pan from underneath" },
-      { src: "media/vex/ou-catapult-sketch.jpg", caption: "Catapult sketch from the engineering notebook" },
-      { src: "media/vex/ou-pid-code.jpg", caption: "Turning PID from our autonomous code" },
+      { src: "media/vex/ou-teams.webp", caption: "In the pits alongside our sister team, 1104X" },
+      { src: "media/vex/ou-front.webp", caption: "6-motor 450 rpm drivetrain and C-channel belly pan from underneath" },
+      { src: "media/vex/ou-catapult-sketch.webp", caption: "Catapult sketch from the engineering notebook" },
+      { src: "media/vex/ou-pid-code.webp", caption: "Turning PID from our autonomous code" },
     ],
   },
 ];
@@ -504,7 +504,7 @@ export const experience = [
     place: "Richmond Hill, ON",
     summary: "Built the end-to-end test suite for CarJiffy, a consumer car-buying platform.",
     points: [
-      "Wrote CarJiffy's frontend E2E suite from scratch: **150 Playwright tests** across **42 modules**, covering the consumer site and its admin portal",
+      "Built CarJiffy's frontend E2E suite from scratch across **42 modules** of the consumer site and its admin portal: wrote **98 Playwright tests** and maintained **200+**",
       "Covered the full purchase flow: trade-in, credit application, agreements, scheduling, add-ons and payment",
       "Wrote it in TypeScript with multi-user auth state, shared fixtures, teardown, and assertions against the MSSQL data layer. It runs against both QA and production",
       "The app uses passwordless OTP login, so I automated it in tests by reading the one-time codes straight from the database",
@@ -578,8 +578,8 @@ export const highlights = [
   {
     href: "#/experience/enginess",
     kind: "Co-op at Enginess",
-    title: "150-test E2E suite",
-    text: "Playwright coverage for 42 modules of a car-buying platform, run against QA and production.",
+    title: "Playwright E2E suite",
+    text: "98 tests written and 200+ maintained, across 42 modules of a car-buying platform. Runs against QA and production.",
     visual: "tests",
   },
 ];

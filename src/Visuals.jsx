@@ -91,12 +91,12 @@ export function VexSeasons() {
     <div className={`vex${seen ? " is-on" : ""}`} ref={ref}>
       <div className="vex__stage">
         <figure className="vex__shot vex__shot--lead">
-          <img src={`${BASE}media/vex/ou-hero.jpg`} alt="1104D Over Under robot" loading="lazy" />
+          <img src={`${BASE}media/vex/ou-hero.webp`} alt="1104D Over Under robot" loading="lazy" />
           <figcaption>1104D · Over Under</figcaption>
         </figure>
         <div className="vex__side">
           <figure className="vex__shot">
-            <img src={`${BASE}media/vex/su-1104x.jpg`} alt="1104X Spin Up robot" loading="lazy" />
+            <img src={`${BASE}media/vex/su-1104x.webp`} alt="1104X Spin Up robot" loading="lazy" />
             <figcaption>1104X · Worlds</figcaption>
           </figure>
           <figure className="vex__shot vex__shot--clip">
