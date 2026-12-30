@@ -405,6 +405,15 @@ export const vibe = [
           ],
         },
         {
+          heading: "Why Rust",
+          points: [
+            "Rust compiles straight to a normal Windows program, with no built-in browser or garbage collector running behind it. That helps keep the background app small",
+            "While the app runs, one thread sends all the commands to the keyboard and mouse. The key hooks and the tray icon pass it messages, so two parts of the app don't send to a device at once",
+            "Windows' own functions need Rust's \"unsafe\" code. Device connections are wrapped in a small type that closes them by itself, so they don't get left open",
+            "In tests, the real USB code is swapped for pretend devices when it compiles, so most tests don't need a Razer keyboard plugged in",
+          ],
+        },
+        {
           heading: "Testing",
           points: [
             "184 automated tests, including pretend devices that get plugged in and unplugged in random order",
