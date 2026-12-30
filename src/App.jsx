@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import SandTable from "./SandTable.jsx";
 import { PidPlot, VexSeasons } from "./Visuals.jsx";
-import { profile, software, robotics, vibe, experience, highlights, skills, vexSeasons, vexAwards } from "./data.js";
+import { profile, software, robotics, personal, experience, highlights, skills, vexSeasons, vexAwards } from "./data.js";
 
 const BASE = import.meta.env.BASE_URL;
-const TABS = { software, robotics, vibe };
+const TABS = { software, robotics, personal };
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -45,7 +45,8 @@ function Rich({ text }) {
 function parse() {
   const [page, a, b] = window.location.hash.replace(/^#\/?/, "").split("/");
   if (page === "projects") {
-    const tab = a in TABS ? a : "software";
+    // The tab used to be called "vibe", so old links still work
+    const tab = a === "vibe" ? "personal" : a in TABS ? a : "software";
     const project = b ? TABS[tab].find((p) => p.slug === b) : null;
     return { page, tab, slug: project ? project.slug : null, target: null };
   }
@@ -83,7 +84,7 @@ function useRoute() {
 
 function pageTitle(route) {
   if (route.slug) return TABS[route.tab].find((p) => p.slug === route.slug).name;
-  if (route.page === "projects") return `${TAB_INFO[route.tab].label} projects`;
+  if (route.page === "projects") return TAB_INFO[route.tab].full;
   if (route.page === "experience") return "Experience";
   return null;
 }
@@ -136,7 +137,7 @@ function Nav({ page }) {
     </a>
   );
   return (
-    <nav className={`nav${solid ? " is-solid" : ""}`}>
+    <nav className={`nav${solid ? " is-solid" : ""}`} aria-label="Main">
       <a href="#/" className="nav__mark">
         Aryaen<span> Sharma</span>
       </a>
@@ -160,24 +161,23 @@ function Hero() {
         </p>
         <h1>Aryaen Sharma</h1>
         <p className="hero__school">{profile.school}</p>
+        <p className="hero__year">{profile.status}</p>
         <p className="hero__lede">
-          Three software co-ops so far, at Enginess and twice at Bell, mostly test automation and
-          API work. Before that, five seasons of competitive VEX robotics, and I still build
-          robotics projects on the side.
+          I build full-stack apps, test automation and robots. Three software co-ops so far, and
+          five seasons of competitive VEX robotics before university.
         </p>
         <div className="hero__cta">
           <a className="btn btn--fill" href="#/projects/software">
             See my projects
           </a>
-          <a className="btn" href="#/experience">
-            Experience
-          </a>
-          <a className="btn btn--icon" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <GitHubIcon />
-          </a>
-          <a className="btn btn--icon" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <LinkedInIcon />
-          </a>
+          <span className="hero__icons">
+            <a className="btn btn--icon" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <GitHubIcon />
+            </a>
+            <a className="btn btn--icon" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <LinkedInIcon />
+            </a>
+          </span>
         </div>
         <div className="hero__cta">
           {profile.resumes.map((r) => (
@@ -199,10 +199,11 @@ function Hero() {
   );
 }
 
+// One dot per test in the suite (200+)
 function TestDots() {
   return (
     <div className="dots" aria-hidden="true">
-      {Array.from({ length: 150 }, (_, i) => (
+      {Array.from({ length: 200 }, (_, i) => (
         <i key={i} style={{ "--i": i }} />
       ))}
     </div>
@@ -235,6 +236,29 @@ function Home() {
       <Hero />
       <section className="block">
         <div className="section-head section-head--row" data-reveal>
+          <h2>Experience</h2>
+          <a className="more" href="#/experience">
+            Details <Right />
+          </a>
+        </div>
+        <ul className="roles" data-reveal>
+          {experience.map((e) => (
+            <li key={e.id} className={e.upcoming ? "is-next" : ""}>
+              <a href={`#/experience/${e.id}`}>
+                <span className="roles__co">
+                  {e.company}
+                  {(e.upcoming || e.topic) && <em>{e.upcoming ? "Incoming" : e.topic}</em>}
+                </span>
+                <span className="roles__role">{e.role}</span>
+                <span className="roles__when">{e.period}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="block">
+        <div className="section-head section-head--row" data-reveal>
           <h2>Selected work</h2>
           <a className="more" href="#/projects/software">
             All projects <Right />
@@ -245,26 +269,6 @@ function Home() {
             <Highlight key={h.title} h={h} />
           ))}
         </div>
-      </section>
-
-      <section className="block">
-        <div className="section-head section-head--row" data-reveal>
-          <h2>Experience</h2>
-          <a className="more" href="#/experience">
-            Details <Right />
-          </a>
-        </div>
-        <ul className="roles" data-reveal>
-          {experience.map((e) => (
-            <li key={e.id} className={e.upcoming ? "is-next" : ""}>
-              <a href={`#/experience/${e.id}`}>
-                <span className="roles__co">{e.company}</span>
-                <span className="roles__role">{e.role}</span>
-                <span className="roles__when">{e.period}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </section>
     </>
   );
@@ -287,7 +291,7 @@ function Media({ m, name, onOpen }) {
         <button
           type="button"
           className="shot__play"
-          onClick={() => onOpen({ src: m.video, video: true, caption: `${name} — walkthrough demo` })}
+          onClick={() => onOpen({ src: m.video, video: true, caption: `${name} demo` })}
         >
           <span>▶</span> Watch the demo
         </button>
@@ -351,7 +355,7 @@ function ProjectCard({ p, tab, onOpen }) {
           <span>{p.kind}</span>
           <span>{p.year}</span>
         </div>
-        <h3>{p.name}</h3>
+        <h2>{p.name}</h2>
         <p className="card__blurb">{p.blurb}</p>
         {p.points && (
           <ul className="card__points">
@@ -378,7 +382,7 @@ function ProjectCard({ p, tab, onOpen }) {
               </a>
             )}
             {p.links.code && (
-              <a href={p.links.code} target="_blank" rel="noreferrer" className="link">
+              <a href={p.links.code} target="_blank" rel="noreferrer" className="link" aria-label={`Source code for ${p.name}`}>
                 Source <Arrow />
               </a>
             )}
@@ -403,9 +407,9 @@ function PageHead({ title, sub, children }) {
 }
 
 const TAB_INFO = {
-  software: { label: "Software", sub: "Full-stack apps and computer vision. Team projects are marked." },
-  robotics: { label: "Robotics", sub: "Control systems, embedded hardware, and five seasons of competition robots." },
-  vibe: { label: "Vibe-coded", sub: "Apps I planned and tested for my own use. AI wrote most of the code." },
+  software: { label: "Software", full: "Software projects", sub: "Full-stack apps and computer vision. Team projects are marked." },
+  robotics: { label: "Robotics", full: "Robotics projects", sub: "Control systems, embedded hardware, and five seasons of competition robots." },
+  personal: { label: "Personal apps", full: "Personal apps", sub: "Apps I planned, tested and use myself. AI wrote most of the code." },
 };
 
 function ProjectsPage({ tab }) {
@@ -437,7 +441,7 @@ function ProjectsPage({ tab }) {
       <a className="next" href={`#/projects/${other}`} data-reveal>
         <span>Also</span>
         <strong>
-          {TAB_INFO[other].label} projects <Right />
+          {TAB_INFO[other].full} <Right />
         </strong>
       </a>
       {box}
@@ -451,10 +455,12 @@ function useLightbox() {
   const close = () => ref.current.close();
   useEffect(() => {
     if (!shot) return;
+    const from = document.activeElement;
     if (!ref.current.open) ref.current.showModal();
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
+      from?.focus();
     };
   }, [shot]);
   const box = shot && createPortal(
@@ -474,6 +480,37 @@ function useLightbox() {
     document.body
   );
   return [setShot, box];
+}
+
+// Silent demo that loops at the top of a project page. Stays paused for people who turned motion off.
+function Clip({ m, name }) {
+  const ref = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const v = ref.current;
+    v.muted = true;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
+  }, []);
+  const toggle = () => (ref.current.paused ? ref.current.play() : ref.current.pause());
+  return (
+    <div className="clip">
+      <video
+        ref={ref}
+        src={`${BASE}${m.video}`}
+        poster={`${BASE}${m.video.replace(".mp4", ".webp")}`}
+        aria-label={`${name} demo`}
+        muted
+        loop
+        playsInline
+        preload="auto"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <button type="button" onClick={toggle} aria-label={playing ? "Pause demo" : "Play demo"}>
+        {playing ? "❚❚" : "▶"}
+      </button>
+    </div>
+  );
 }
 
 function Shot({ s, onOpen, className = "" }) {
@@ -521,20 +558,26 @@ function Section({ s, onOpen }) {
   );
 }
 
+// Newest season first
+const seasons = [...vexSeasons].reverse();
+
 function Seasons({ onOpen }) {
-  const [active, setActive] = useState(vexSeasons[0].id);
+  const [active, setActive] = useState(seasons[0].id);
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    vexSeasons.forEach((s) => {
+    seasons.forEach((s) => {
       const el = document.getElementById(s.id);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
   }, []);
-  const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const jump = (id) => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+  };
   return (
     <>
       <div className="awards" data-reveal>
@@ -546,7 +589,7 @@ function Seasons({ onOpen }) {
         </ul>
       </div>
       <nav className="seasonbar" aria-label="Seasons">
-        {vexSeasons.map((s) => (
+        {seasons.map((s) => (
           <button key={s.id} className={active === s.id ? "is-on" : ""} onClick={() => jump(s.id)}>
             <span>{s.years}</span>
             {s.game}
@@ -554,10 +597,10 @@ function Seasons({ onOpen }) {
         ))}
       </nav>
       <ol className="seasons">
-        {vexSeasons.map((s, i) => (
+        {seasons.map((s, i) => (
           <li className="season" id={s.id} key={s.id} data-reveal>
             <header className="season__head">
-              <span className="season__num">{String(i + 1).padStart(2, "0")}</span>
+              <span className="season__num" aria-hidden="true">{String(seasons.length - i).padStart(2, "0")}</span>
               <div>
                 <p className="season__meta">
                   {s.years} · Team {s.team} · {s.level}
@@ -621,15 +664,11 @@ function ProjectDetail({ tab, slug }) {
     p.links.devpost && { href: p.links.devpost, label: "Devpost" },
     p.links.dorahacks && { href: p.links.dorahacks, label: "DoraHacks" },
     p.links.demo && { href: p.links.demo, label: "Demo video" },
-    p.media?.video && {
-      onClick: () => open({ src: p.media.video, video: true, caption: `${p.name} — walkthrough demo` }),
-      label: "Watch the demo",
-    },
   ].filter(Boolean);
   return (
-    <article className="detail">
+    <article className={`detail${p.media?.portrait ? " detail--portrait" : ""}`}>
       <a className="back" href={`#/projects/${tab}`}>
-        <span aria-hidden="true">←</span> {TAB_INFO[tab].label} projects
+        <span aria-hidden="true">←</span> {TAB_INFO[tab].full}
       </a>
       <header className="detail__head">
         <p className="detail__meta">
@@ -638,6 +677,17 @@ function ProjectDetail({ tab, slug }) {
         </p>
         <h1>{p.name}</h1>
         <p className="detail__intro">{d.intro || p.blurb}</p>
+        {links.length > 0 && (
+          <div className="detail__links">
+            {links.map((l) => (
+                <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className={`link${l.hot ? " link--hot" : ""}`}>
+                  {l.label} <Arrow />
+                </a>
+            ))}
+          </div>
+        )}
+      </header>
+      {p.media?.video && <Clip key={p.slug} m={p.media} name={p.name} />}
         <dl className="detail__facts">
           {d.role && (
             <div>
@@ -656,22 +706,6 @@ function ProjectDetail({ tab, slug }) {
             </dd>
           </div>
         </dl>
-        {links.length > 0 && (
-          <div className="detail__links">
-            {links.map((l) =>
-              l.onClick ? (
-                <button key={l.label} type="button" onClick={l.onClick} className={`link${l.hot ? " link--hot" : ""}`}>
-                  <span>▶</span> {l.label}
-                </button>
-              ) : (
-                <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className={`link${l.hot ? " link--hot" : ""}`}>
-                  {l.label} <Arrow />
-                </a>
-              )
-            )}
-          </div>
-        )}
-      </header>
 
       {d.visual === "pid" && (
         <div className="detail__visual" data-reveal>
@@ -720,10 +754,10 @@ function Job({ e, open, onToggle }) {
         <span className="job__place">{e.place}</span>
       </div>
       <div className="job__head">
-        <h3>
+        <h2>
           {e.company}
           {e.note && <em>{e.note}</em>}
-        </h3>
+        </h2>
         <span className="job__role">{e.role}</span>
         <p className="job__summary">{e.summary}</p>
       </div>
@@ -766,7 +800,7 @@ function Job({ e, open, onToggle }) {
 }
 
 function ExperiencePage({ target }) {
-  const [open, setOpen] = useState(() => new Set(["enginess", "bell-2", "bell-1", target]));
+  const [open, setOpen] = useState(() => new Set(experience.map((e) => e.id)));
   useEffect(() => {
     if (target) setOpen((s) => new Set(s).add(target));
   }, [target]);
@@ -800,7 +834,7 @@ function ExperiencePage({ target }) {
         <div className="skills" data-reveal>
           {skills.map((s) => (
             <div className="skills__col" key={s.group}>
-              <h4>{s.group}</h4>
+              <h3>{s.group}</h3>
               <ul>
                 {s.items.map((i) => (
                   <li key={i}>{i}</li>
@@ -817,14 +851,14 @@ function ExperiencePage({ target }) {
 function Contact() {
   const rows = [
     { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-    { label: "LinkedIn", value: profile.linkedinHandle, href: profile.linkedin, ext: true },
-    { label: "GitHub", value: profile.githubHandle, href: profile.github, ext: true },
+    { label: "LinkedIn", value: "LinkedIn", href: profile.linkedin, ext: true },
+    { label: "GitHub", value: "GitHub", href: profile.github, ext: true },
     ...profile.resumes.map((r) => ({ label: r.label, value: r.label, href: `${BASE}${r.file}`, ext: true })),
   ];
   return (
     <footer className="contact" id="contact" data-reveal>
       <p className="contact__lead">
-        Get in touch — email is the fastest way to reach me.
+        Email is the fastest way to reach me.
       </p>
       <nav className="contact__links" aria-label="Contact">
         {rows.map((r) => (
@@ -849,14 +883,24 @@ function Contact() {
 export default function App() {
   const route = useRoute();
   useReveal();
+  const main = useRef(null);
+  const first = useRef(true);
   const title = pageTitle(route);
+  // Move keyboard focus to the new page, but not on the first load
+  useEffect(() => {
+    if (first.current) first.current = false;
+    else main.current.focus({ preventScroll: true });
+  }, [route.page, route.tab, route.slug]);
   useEffect(() => {
     document.title = title ? `${title} · Aryaen Sharma` : "Aryaen Sharma · Software & Robotics";
   }, [title]);
   return (
     <>
+      <button type="button" className="skip" onClick={() => main.current.focus()}>
+        Skip to content
+      </button>
       <Nav page={route.page} />
-      <main key={route.page + (route.slug || "")} className={`main main--${route.page}${route.slug ? " main--detail" : ""}`}>
+      <main ref={main} tabIndex={-1} key={route.page + (route.slug || "")} className={`main main--${route.page}${route.slug ? " main--detail" : ""}`}>
         {route.page === "home" && <Home />}
         {route.page === "projects" && !route.slug && <ProjectsPage tab={route.tab} />}
         {route.page === "projects" && route.slug && <ProjectDetail tab={route.tab} slug={route.slug} />}

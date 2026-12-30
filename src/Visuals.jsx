@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { tuned, untuned } from "./pidRuns.js";
 
 function useInView(threshold = 0.35) {
   const ref = useRef(null);
@@ -23,33 +24,23 @@ function useInView(threshold = 0.35) {
 const W = 520;
 const H = 260;
 const PAD = { l: 44, r: 16, t: 20, b: 34 };
-const T_END = 6;
+const T_END = 5.5;
 
 const x = (t) => PAD.l + (t / T_END) * (W - PAD.l - PAD.r);
 const y = (v) => PAD.t + (1 - v / 1.4) * (H - PAD.t - PAD.b);
 
-function curve(fn) {
-  let d = "";
-  for (let i = 0; i <= 300; i++) {
-    const t = (T_END * i) / 300;
-    d += `${i ? "L" : "M"}${x(t).toFixed(1)},${y(fn(t)).toFixed(1)}`;
-  }
-  return d;
-}
-
-const untuned = (t) => 1 - Math.cos(4.2 * t) * (0.25 + 0.75 * Math.exp(-1.1 * t));
-const tuned = (t) => 1 - Math.exp(-2.4 * t) * (1 + 2.4 * t);
+const curve = (run) => run.map(([t, v], i) => `${i ? "L" : "M"}${x(t).toFixed(1)},${y(v).toFixed(1)}`).join("");
 
 export function PidPlot({ compact = false }) {
   const [ref, seen] = useInView();
   return (
     <figure className={`pid${seen ? " is-on" : ""}${compact ? " pid--compact" : ""}`} ref={ref}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustration of the step response: untuned gains oscillate, tuned gains settle without overshoot">
-        {[0, 0.5, 1].map((v) => (
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Wheel speed after a step to 0.15 m/s, recorded in Gazebo: kp 1.0 keeps oscillating, the tuned gains overshoot once and then hold the target">
+        {[0, 0.5, 1, 1.25].map((v) => (
           <g key={v}>
             <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="pid__grid" />
             <text x={PAD.l - 10} y={y(v) + 4} className="pid__tick" textAnchor="end">
-              {v.toFixed(1)}
+              {v === 1.25 ? v : v.toFixed(1)}
             </text>
           </g>
         ))}
@@ -57,18 +48,18 @@ export function PidPlot({ compact = false }) {
         <path d={curve(untuned)} className="pid__line pid__line--bad" pathLength="1" />
         <path d={curve(tuned)} className="pid__line pid__line--good" pathLength="1" />
         <text x={W - PAD.r} y={H - 10} className="pid__tick" textAnchor="end">
-          time →
+          5.5 s
         </text>
         <text x={PAD.l} y={H - 10} className="pid__tick">
-          wheel velocity / target (illustration)
+          wheel velocity / target, recorded in Gazebo
         </text>
       </svg>
       <figcaption>
         <span>
-          <i className="sw sw--bad" /> kp 1.0: saturates the effort clamp and rings
+          <i className="sw sw--bad" /> kp 1.0: keeps oscillating
         </span>
         <span>
-          <i className="sw sw--good" /> kp 0.15 · ki 0.3: settles without overshoot
+          <i className="sw sw--good" /> kp 0.15 · ki 0.3: overshoots once, then holds
         </span>
       </figcaption>
     </figure>

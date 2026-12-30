@@ -1,6 +1,7 @@
 export const profile = {
   name: "Aryaen Sharma",
   school: "Mechatronics Engineering, University of Waterloo",
+  status: "3rd year · Class of 2029 · Open to Fall 2027 co‑ops",
   email: "aryaen.sharma21@gmail.com",
   github: "https://github.com/Aryaen-Sharma",
   githubHandle: "Aryaen-Sharma",
@@ -26,7 +27,7 @@ export const software = [
     year: "2025",
     size: "wide",
     blurb:
-      "A full-stack issue tracker with JWT auth and role-based permissions. Admin-only rules are enforced in the API rather than the UI, and the tests call the endpoints directly to check that a regular user gets a 403 and can't get around the rule with a PATCH.",
+      "A web app for tracking bugs and to-dos. Some issues are locked so only an admin can delete them, and the server enforces it, not just the page.",
     points: [
       "225 pytest tests, plus Playwright E2E tests in a real browser",
       "Every query is scoped to the logged-in user, with a test for it",
@@ -80,7 +81,7 @@ export const software = [
         {
           heading: "Things that went wrong",
           points: [
-            "MongoDB Atlas blocks unknown IPs, and Vercel functions don't have static ones, so the cluster has to allow all IPs. I'd fix that properly before using this for anything real",
+            "MongoDB Atlas blocks unknown IPs, and Vercel functions don't have static ones, so the cluster has to allow all IPs. It only holds demo data, and I'd fix that properly before using this for anything real",
             "Recharts pushes the bundle past 500 kB. Code-splitting the stats page is the next fix",
           ],
         },
@@ -173,7 +174,7 @@ export const software = [
             "The city field autocompletes with the Open-Meteo geocoding API",
             "OpenWeatherMap provides temperature, snow accumulation, rain and wind",
             "The weather and the equipment list go to the Gemini API, which returns a schedule and suggests which machinery to use",
-            "React and Material UI on the front end, packaged with Docker Compose so it runs with one command",
+            "React and Material UI on the frontend, packaged with Docker Compose so it runs with one command",
           ],
         },
       ],
@@ -182,10 +183,11 @@ export const software = [
   {
     slug: "fitcheck",
     name: "FitCheck",
+    size: "wide",
     kind: "Computer vision · Team",
     year: "2024–25",
     blurb:
-      "A wardrobe app that suggests outfits from what you already own. Uses a fine-tuned YOLOv8 model to detect clothing via webcam, logs items into your inventory, and recommends outfits based on local weather and style preferences.",
+      "A wardrobe app that suggests outfits from what you already own. Uses a custom-trained YOLOv8 model to detect clothing via webcam, logs items into your inventory, and recommends outfits based on local weather and style preferences.",
     stack: ["Python", "Flask", "YOLOv8", "Groq", "Deepgram", "Pinterest API"],
     media: {
       type: "image",
@@ -194,7 +196,7 @@ export const software = [
     },
     links: { code: "https://github.com/Aryaen-Sharma/FitCheck", devpost: "https://devpost.com/software/fitcheck-p7xchs" },
     detail: {
-      role: "Team of 3",
+      role: "Team of 3 · I worked on the clothing detection: the YOLOv8 model and scanning items with the webcam",
       intro:
         "Built to automate wardrobe cataloging and daily outfit recommendations. You hold clothing up to the webcam to log items, and FitCheck generates outfits using local weather data and your style preferences.",
       gallery: [
@@ -237,10 +239,10 @@ export const robotics = [
     points: [
       "Separate PID loops for the left and right wheels on a fixed 50 Hz timer",
       "Gains are ROS2 parameters, so they can be tuned live without a rebuild",
-      "kp 1.0 saturated and oscillated; kp 0.15 / ki 0.3 settles to ~1e-4 rad/s error",
+      "kp 1.0 never stopped oscillating; kp 0.15 / ki 0.3 overshoots once, then holds the target",
     ],
     stack: ["ROS2 Humble", "C++", "Gazebo", "ros2_control"],
-    media: { type: "pid" },
+    media: { type: "pid", video: "media/pid-demo.mp4" },
     links: { code: "https://github.com/Aryaen-Sharma/PID-Sim-Bot" },
     detail: {
       role: "Solo project",
@@ -261,14 +263,14 @@ export const robotics = [
         {
           heading: "Tuning",
           body: [
-            "kp = 1.0 was far too aggressive. These wheels have very little inertia, so the effort hit the 0.05 Nm clamp almost every cycle and the error kept oscillating in a 10–30% band.",
-            "Adding kd made it worse, because the derivative amplified noise in the velocity feedback. What worked was dropping kp so it stays under the clamp and letting ki close the rest of the gap. With kp 0.15, ki 0.3 and kd 0, the error decays to about 1e-4 rad/s with no overshoot.",
+            "kp = 1.0 was far too aggressive. These wheels have very little inertia, so the effort hit the 0.05 Nm clamp almost every cycle and the speed never settled. In the graph above it is still swinging by up to about 18% of the target.",
+            "Adding kd made it worse, because the derivative amplified noise in the velocity feedback. What worked was dropping kp so small errors near the target no longer hit the clamp, and letting ki close the rest of the gap. With kp 0.15, ki 0.3 and kd 0, the speed overshoots once and then holds the target. The likely cause of the overshoot is integral windup: both runs hit the clamp while the robot speeds up, but the integral keeps growing. Stopping the integral while clamped is the next fix.",
           ],
         },
         {
           heading: "Known limitations",
           points: [
-            "Turning doesn't work yet. The controller sends the right opposite torques, but the robot skids as a rigid body. Raising the effort limit 6× changed nothing, so it's a traction problem: the wheel collisions in the URDF don't define friction",
+            "Turning doesn't work yet. The controller sends the right opposite torques, but the robot skids as a rigid body. Raising the effort limit and adding friction settings to the wheels didn't fix it, so the cause is still open",
             "There's no odometry or localization. This is only the low-level velocity loop",
           ],
         },
@@ -339,16 +341,16 @@ export const robotics = [
   },
 ];
 
-export const vibe = [
+export const personal = [
   {
     slug: "lelift",
     name: "LeLift",
-    kind: "Vibe-coded · Web + Android app",
+    kind: "Personal app · Web + Android",
     year: "2026",
     blurb:
       "A lifting tracker for me and a few friends. It works with no signal at the gym, syncs between phones, and pulls watch workouts from Samsung Health.",
     stack: ["React", "TypeScript", "Hono", "Postgres", "Kotlin", "Playwright"],
-    media: { type: "image", src: "media/lelift-card.webp", alt: "Three LeLift screens: the next workout, logging a set, and the training calendar" },
+    media: { type: "image", video: "media/lelift-demo.mp4", portrait: true, src: "media/lelift-card.webp", alt: "Three LeLift screens: the next workout, logging a set, and the training calendar" },
     links: {},
     detail: {
       role: "Personal project · I decided what it does and how it should work, and test it in my own workouts. Most of the code was written with AI coding tools",
@@ -379,12 +381,12 @@ export const vibe = [
   {
     slug: "razer-lite",
     name: "Razer Lite",
-    kind: "Vibe-coded · Windows app",
+    kind: "Personal app · Windows",
     year: "2026",
     blurb:
-      "A small replacement for Razer Synapse. It runs my keyboard and mouse: key binds, macros, DPI and lighting. In the background it uses about 6 MB of memory, where Synapse used about 900 MB.",
+      "A small replacement for Razer Synapse. It runs my keyboard and mouse: key binds, macros, DPI and lighting. In the background it uses about 6 MB of memory. Synapse, which also does a lot more, used about 900 MB.",
     stack: ["Rust", "Win32 API", "USB HID", "egui"],
-    media: { type: "image", src: "media/razer-lights.webp", alt: "Razer Lite lighting page with a live picture of the keyboard and mouse" },
+    media: { type: "image", video: "media/razer-demo.mp4", src: "media/razer-lights.webp", alt: "Razer Lite lighting page with a live picture of the keyboard and mouse" },
     links: {},
     detail: {
       role: "Personal project · I decided what it does, and use it every day on my own keyboard and mouse. Most of the code was written with AI coding tools",
@@ -545,7 +547,7 @@ export const vexSeasons = [
     ],
     results: [
       "Sudbury, Jan 2024: **Excellence Award** and **Robot Skills Champion** (1st in skills, 294), 3rd in qualifying, tournament finalists",
-      "Monroe, Michigan: scored 102 in programming skills at our first event",
+      "Monroe, Michigan: scored 102 in programming skills at our first event of the season",
       "LAUNCH Signature Event, Cleveland: 30th, 6–3",
       "Ontario Provincials: 322 combined skills, out in the round of 16",
     ],
@@ -590,10 +592,9 @@ export const experience = [
     place: "Richmond Hill, ON",
     summary: "Built the end-to-end test suite for CarJiffy, a consumer car-buying platform.",
     points: [
-      "Built CarJiffy's frontend E2E suite from scratch across **42 modules** of the consumer site and its admin portal: wrote **98 Playwright tests** and maintained **200+**",
-      "Covered the full purchase flow: trade-in, credit application, agreements, scheduling, add-ons and payment",
-      "Wrote it in TypeScript with multi-user auth state, shared fixtures, teardown, and assertions against the MSSQL data layer. It runs against both QA and production",
-      "The app uses passwordless OTP login, so I automated it in tests by reading the one-time codes straight from the database",
+      "Built and maintained CarJiffy's frontend E2E suite from scratch: **200+ Playwright tests** across **42 modules** of the consumer site and its admin portal",
+      "Covered the full purchase flow, from trade-in to payment, with checks against the MSSQL data. It runs on both QA and production",
+      "Automated the one-time-code login in tests, so the suite signs in without a person or a real inbox",
       "Built a Claude skill with MCP tooling that generates narrated client demo and training videos",
     ],
     stack: ["Playwright", "TypeScript", "React", "MSSQL", "Claude", "MCP"],
@@ -604,14 +605,13 @@ export const experience = [
     role: "Software Developer (Co-op)",
     period: "Sep – Dec 2025",
     place: "Mississauga, ON",
+    topic: "Callback booking",
     summary: "Built a callback and appointment-booking flow for customer service agents in ServiceNow.",
     points: [
-      "Built a \"Book Appointment\" flow inside the agent workspace with UI Builder, custom modals and the Appointment Calendar component, showing live availability and suggesting the next open slot. Cut scheduling steps by about **43%**",
-      "Connected the Omnichannel Callback API and Appointment Booking API over internal REST, so one flow creates the callback, books the appointment, and keeps both records linked",
-      "Fixed REST payload and timezone issues by normalizing bookable slots to UTC across regions, cutting timezone display bugs by about **61%**",
-      "Set up Advanced Work Assignment channels, queues and skill-based routing for callback work",
-      "Wrote the business rules and scheduled jobs that retry, expire and close abandoned callbacks",
-      "Did a gap analysis of ServiceNow's built-in callback features and documented what they couldn't do for two-way scheduling",
+      "Built a \"Book Appointment\" flow in the agents' workspace that shows live availability and suggests the next open slot",
+      "Connected the callback and booking APIs over REST, so one flow creates the callback, books the appointment and keeps both linked",
+      "Fixed timezone bugs across regions by storing bookable slots in UTC",
+      "Wrote the scheduled jobs that retry, expire and close abandoned callbacks",
     ],
     stack: ["ServiceNow", "UI Builder", "JavaScript", "REST"],
   },
@@ -621,13 +621,13 @@ export const experience = [
     role: "Software Developer (Co-op)",
     period: "Jan – Apr 2025",
     place: "Mississauga, ON",
+    topic: "Test automation",
     summary: "Test automation and telemetry validation on two internal services.",
     points: [
       "Learned Robot Framework on the job and wrote **50+ automated API tests** across two services",
       "Validated telemetry ingestion from Azure Event Hub into Azure Data Explorer with Python",
-      "Designed a new ADX table in KQL, making the team's queries about **24%** faster",
+      "Designed a new ADX table in KQL to speed up the team's queries",
       "Automated page-load checks with Puppeteer and built a proof of concept for automated PDF generation",
-      "Reproduced and documented defects for the dev team",
     ],
     stack: ["Robot Framework", "Python", "Azure Data Explorer", "KQL", "Puppeteer"],
   },
@@ -662,10 +662,17 @@ export const highlights = [
     visual: "pid",
   },
   {
+    href: "#/projects/personal/razer-lite",
+    kind: "Personal app",
+    title: "Razer Lite",
+    text: "A tiny replacement for Razer Synapse that I use every day for my key binds, macros and lighting.",
+    image: "media/razer-lights.webp",
+  },
+  {
     href: "#/experience/enginess",
     kind: "Co-op at Enginess",
     title: "Playwright E2E suite",
-    text: "98 tests written and 200+ maintained, across 42 modules of a car-buying platform. Runs against QA and production.",
+    text: "Built and maintained a suite of 200+ tests across 42 modules of a car-buying platform. Runs against QA and production.",
     visual: "tests",
   },
 ];
@@ -673,6 +680,6 @@ export const highlights = [
 export const skills = [
   { group: "Languages", items: ["Python", "C++", "TypeScript", "JavaScript", "SQL", "KQL"] },
   { group: "Web & testing", items: ["React", "Node", "FastAPI", "Playwright", "pytest", "Robot Framework"] },
-  { group: "Robotics", items: ["ROS 2", "Gazebo", "Arduino", "Raspberry Pi", "OpenCV", "SOLIDWORKS"] },
+  { group: "Robotics", items: ["ROS2", "Gazebo", "Arduino", "Raspberry Pi", "OpenCV", "SOLIDWORKS"] },
   { group: "Infra", items: ["Git", "Docker", "GitHub Actions", "GitLab CI", "Azure", "MongoDB", "MSSQL"] },
 ];
