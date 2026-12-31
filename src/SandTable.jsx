@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { wordPath } from "./hershey.js";
 
 const WORDS = ["Aryaen", "Sharma"];
@@ -37,6 +37,20 @@ function resample(pts) {
     }
   }
   return out;
+}
+
+// Up and down in columns from the right wall to the left one, evenly spaced so neither edge is missed
+export function wipePath(from) {
+  const width = N - 2 * MARGIN;
+  const columns = Math.ceil(width / (R2 * 1.05));
+  const pts = [from];
+  let down = from[1] < N / 2;
+  for (let k = 0; k <= columns; k++) {
+    const x = N - MARGIN - (width * k) / columns;
+    pts.push([x, down ? MARGIN : N - MARGIN], [x, down ? N - MARGIN : MARGIN]);
+    down = !down;
+  }
+  return resample(pts);
 }
 
 function quad(a, c, b, n = 40) {
@@ -104,108 +118,60 @@ function makeFields() {
   return { clump, base, grain };
 }
 
-function plywood(W, f) {
+// Walnut frame with mitred corners, lit from the top-left like the sand
+function woodFrame(W, f) {
   const c = document.createElement("canvas");
   c.width = c.height = W;
   const g = c.getContext("2d");
-  const boards = [
-    { x: 0, y: 0, w: W, h: f, horiz: true },
-    { x: 0, y: W - f, w: W, h: f, horiz: true },
-    { x: 0, y: f, w: f, h: W - 2 * f, horiz: false },
-    { x: W - f, y: f, w: f, h: W - 2 * f, horiz: false },
-  ];
+  const tones = ["#6b4a30", "#5a3d27", "#4e3421", "#604229"];
 
-  for (const b of boards) {
+  for (let side = 0; side < 4; side++) {
+    // Every board is drawn as the top one, then turned into place
     g.save();
+    g.translate(W / 2, W / 2);
+    g.rotate((side * Math.PI) / 2);
+    g.translate(-W / 2, -W / 2);
     g.beginPath();
-    g.rect(b.x, b.y, b.w, b.h);
+    g.moveTo(0, 0);
+    g.lineTo(W, 0);
+    g.lineTo(W - f, f);
+    g.lineTo(f, f);
+    g.closePath();
     g.clip();
-    const tone = Math.random() * 10 - 5;
-    g.fillStyle = `rgb(${226 + tone},${210 + tone},${180 + tone})`;
-    g.fillRect(b.x, b.y, b.w, b.h);
+    g.fillStyle = tones[side];
+    g.fillRect(0, 0, W, f);
 
-    const along = b.horiz ? b.w : b.h;
-    const across = b.horiz ? b.h : b.w;
-    for (let k = 0; k < 34; k++) {
-      const cx = b.x + Math.random() * b.w;
-      const cy = b.y + Math.random() * b.h;
-      const ra = along * (0.08 + Math.random() * 0.28);
-      const rb = across * (0.08 + Math.random() * 0.3);
-      const dark = Math.random() > 0.45;
-      const col = dark ? "190,154,104" : "245,234,212";
-      const a = dark ? 0.16 + Math.random() * 0.2 : 0.3 + Math.random() * 0.3;
-      g.save();
-      g.translate(cx, cy);
-      g.scale(b.horiz ? ra : rb, b.horiz ? rb : ra);
-      const rg = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-      rg.addColorStop(0, `rgba(${col},${a})`);
-      rg.addColorStop(1, `rgba(${col},0)`);
-      g.fillStyle = rg;
+    for (let k = 0; k < 26; k++) {
+      const y0 = Math.random() * f;
+      const amp = f * (0.02 + Math.random() * 0.06);
+      const freq = (Math.PI * (1 + Math.random() * 3)) / W;
+      g.strokeStyle = Math.random() > 0.35 ? `rgba(34,20,11,${0.08 + Math.random() * 0.16})` : `rgba(190,140,95,${0.05 + Math.random() * 0.08})`;
+      g.lineWidth = f * (0.015 + Math.random() * 0.05);
       g.beginPath();
-      g.arc(0, 0, 1, 0, Math.PI * 2);
-      g.fill();
-      g.restore();
-    }
-
-    for (let k = 0; k < 60; k++) {
-      const off = Math.random() * across;
-      const amp = across * (0.01 + Math.random() * 0.04);
-      const freq = (Math.PI * 2 * (0.5 + Math.random() * 2)) / along;
-      g.strokeStyle = `rgba(150,112,70,${0.03 + Math.random() * 0.07})`;
-      g.lineWidth = 0.6 + Math.random() * 1.2;
-      g.beginPath();
-      for (let s = 0; s <= along; s += 8) {
-        const o = off + Math.sin(s * freq + k) * amp;
-        const px = b.horiz ? b.x + s : b.x + o;
-        const py = b.horiz ? b.y + o : b.y + s;
-        s ? g.lineTo(px, py) : g.moveTo(px, py);
-      }
+      for (let x = 0; x <= W; x += 8) g.lineTo(x, y0 + Math.sin(x * freq + k) * amp);
       g.stroke();
     }
+
+    // Rounded edges: the outer one, and the lip down to the sand
+    const lit = side === 0 || side === 3;
+    const round = g.createLinearGradient(0, 0, 0, f);
+    round.addColorStop(0, lit ? "rgba(255,220,180,0.28)" : "rgba(0,0,0,0.4)");
+    round.addColorStop(0.16, "rgba(0,0,0,0)");
+    round.addColorStop(0.8, "rgba(0,0,0,0)");
+    round.addColorStop(1, lit ? "rgba(0,0,0,0.5)" : "rgba(255,220,180,0.3)");
+    g.fillStyle = round;
+    g.fillRect(0, 0, W, f);
     g.restore();
   }
 
-  g.strokeStyle = "rgba(110,80,45,0.35)";
-  g.lineWidth = Math.max(1, W / 600);
+  g.strokeStyle = "rgba(20,11,6,0.55)";
+  g.lineWidth = Math.max(1, W / 700);
   g.beginPath();
-  g.moveTo(f, f);
-  g.lineTo(f, W - f);
-  g.moveTo(W - f, f);
-  g.lineTo(W - f, W - f);
-  g.moveTo(0, f);
-  g.lineTo(W, f);
-  g.moveTo(0, W - f);
-  g.lineTo(W, W - f);
-  g.stroke();
-
-  const lip = Math.max(2, f * 0.05);
-  g.fillStyle = "rgba(196,170,128,1)";
-  g.fillRect(f - lip, f - lip, W - 2 * f + 2 * lip, lip);
-  g.fillStyle = "rgba(120,90,55,0.55)";
-  g.fillRect(f - lip, f - lip * 0.35, W - 2 * f + 2 * lip, lip * 0.35);
-
-  for (let k = 0; k < 900; k++) {
-    const side = Math.floor(Math.random() * 4);
-    const t = Math.random();
-    const e = f * Math.pow(Math.random(), 2.4);
-    let x;
-    let y;
-    if (side === 0) [x, y] = [t * W, f - lip - e];
-    else if (side === 1) [x, y] = [t * W, W - f + e];
-    else if (side === 2) [x, y] = [f - e, t * W];
-    else [x, y] = [W - f + e, t * W];
-    const r = (0.4 + Math.random() * 1.8) * (W / 700);
-    g.fillStyle = `rgba(252,251,248,${0.35 + Math.random() * 0.6})`;
-    g.beginPath();
-    g.arc(x, y, r, 0, Math.PI * 2);
-    g.fill();
+  for (const [x, y] of [[0, 0], [W, 0], [W, W], [0, W]]) {
+    g.moveTo(x, y);
+    g.lineTo(x ? W - f : f, y ? W - f : f);
   }
-
-  const edge = g.createLinearGradient(0, 0, W, W);
-  edge.addColorStop(0, "rgba(255,255,255,0.08)");
-  edge.addColorStop(1, "rgba(60,40,20,0.12)");
-  g.fillStyle = edge;
-  g.fillRect(0, 0, W, W);
+  g.stroke();
   return c;
 }
 
@@ -219,28 +185,31 @@ function sandOverlay(S, dpr) {
     g.fillStyle = light ? "rgba(255,255,255,0.4)" : "rgba(120,105,80,0.13)";
     g.fillRect(Math.random() * S, Math.random() * S, dpr, dpr);
   }
-  const w = S * 0.05;
+  const w = S * 0.035;
   const top = g.createLinearGradient(0, 0, 0, w);
-  top.addColorStop(0, "rgba(90,70,40,0.28)");
-  top.addColorStop(1, "rgba(90,70,40,0)");
+  top.addColorStop(0, "rgba(40,24,12,0.5)");
+  top.addColorStop(1, "rgba(40,24,12,0)");
   g.fillStyle = top;
   g.fillRect(0, 0, S, w);
   const left = g.createLinearGradient(0, 0, w, 0);
-  left.addColorStop(0, "rgba(90,70,40,0.22)");
-  left.addColorStop(1, "rgba(90,70,40,0)");
+  left.addColorStop(0, "rgba(40,24,12,0.42)");
+  left.addColorStop(1, "rgba(40,24,12,0)");
   g.fillStyle = left;
   g.fillRect(0, 0, w, S);
   return c;
 }
 
-export default function SandTable({ className = "", still = false }) {
+export default function SandTable({ children }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
+  const wake = useRef(null);
+  // Starts paused for people who turned motion off
+  const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const pausedRef = useRef(paused);
 
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    const animate = !still && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let visible = true;
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
@@ -355,17 +324,6 @@ export default function SandTable({ className = "", still = false }) {
       return [...travel, ...resample([lead, ...tail, ...name])];
     }
 
-    function wipePath(from) {
-      const sp = R2 * 1.05;
-      const pts = [from];
-      let down = from[1] < N / 2;
-      for (let x = N - MARGIN; x >= MARGIN; x -= sp) {
-        pts.push([x, down ? MARGIN : N - MARGIN], [x, down ? N - MARGIN : MARGIN]);
-        down = !down;
-      }
-      return resample(pts);
-    }
-
     let carveFrom = 0;
     let wordIndex = 0;
     let path = writePath(WORDS[0], null);
@@ -393,9 +351,9 @@ export default function SandTable({ className = "", still = false }) {
       W = Math.round(css * dpr);
       canvas.width = canvas.height = W;
       canvas.style.width = canvas.style.height = `${css}px`;
-      f = Math.round(W * 0.1);
+      f = Math.round(W * 0.065);
       S = W - 2 * f;
-      frame = plywood(W, f);
+      frame = woodFrame(W, f);
       overlay = sandOverlay(S, dpr);
     }
 
@@ -426,8 +384,22 @@ export default function SandTable({ className = "", still = false }) {
     }
 
     function tick(now) {
-      raf = requestAnimationFrame(tick);
+      raf = !pausedRef.current || hand.length ? requestAnimationFrame(tick) : 0;
       if (!visible) return;
+      if (phase === "hand") {
+        hand.splice(0, Math.max(4, Math.ceil(hand.length / 5))).forEach((p) => {
+          carve(...p);
+          ball = p;
+        });
+        if (dirty) {
+          shade(...dirty);
+          dirty = null;
+          render();
+        }
+        if (hand.length || now < holdUntil) return;
+        phase = "hold";
+      }
+      if (pausedRef.current) return;
       if (phase === "hold") {
         if (now < holdUntil) return;
         path = wipePath(ball);
@@ -460,9 +432,29 @@ export default function SandTable({ className = "", still = false }) {
       render();
     }
 
+    // The visitor can take over the ball. A few seconds after they stop, the table wipes itself and carries on.
+    let hand = [];
+    let last = null;
+    function draw(e) {
+      const box = canvas.getBoundingClientRect();
+      const cell = (v) => Math.min(N - MARGIN, Math.max(MARGIN, ((v * W - f) / S) * N));
+      const to = [cell((e.clientX - box.left) / box.width), cell((e.clientY - box.top) / box.height)];
+      hand.push(...resample([last || to, to]));
+      last = to;
+      phase = "hand";
+      holdUntil = performance.now() + 4000;
+      wake.current();
+    }
+    wake.current = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const lift = () => (last = null);
+    canvas.addEventListener("pointermove", draw);
+    canvas.addEventListener("pointerleave", lift);
+
     layout();
     render();
-    if (animate) raf = requestAnimationFrame(tick);
+    if (!pausedRef.current) wake.current();
 
     let timer;
     let lastW = wrap.clientWidth;
@@ -480,14 +472,30 @@ export default function SandTable({ className = "", still = false }) {
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      canvas.removeEventListener("pointermove", draw);
+      canvas.removeEventListener("pointerleave", lift);
       ro.disconnect();
       clearTimeout(timer);
     };
-  }, [still]);
+  }, []);
+
+  const toggle = () => {
+    pausedRef.current = !paused;
+    setPaused(!paused);
+    wake.current();
+  };
 
   return (
-    <div className={`sand ${className}`} ref={wrapRef}>
-      <canvas ref={canvasRef} role="img" aria-label="Animated sand table writing Aryaen Sharma in cursive" />
+    <div className="sand">
+      <div ref={wrapRef}>
+        <canvas ref={canvasRef} role="img" aria-label="Animated sand table writing Aryaen Sharma in cursive" />
+      </div>
+      <p className="sand__note">
+        {children}
+        <button type="button" onClick={toggle}>
+          {paused ? "Play" : "Pause"}
+        </button>
+      </p>
     </div>
   );
 }

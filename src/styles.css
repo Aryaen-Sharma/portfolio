@@ -1,5 +1,5 @@
 :root {
-  --bg: #0f0e0c;
+  --bg: #15100c;
   --bg-2: #141210;
   --surface: #1a1815;
   --surface-2: #221f1a;
@@ -93,9 +93,9 @@ video {
   z-index: 60;
   padding: 10px 18px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--sand);
-  color: #1a1308;
+  color: #15100c;
   font: inherit;
   font-weight: 600;
 }
@@ -117,7 +117,7 @@ video {
   justify-content: space-between;
   padding: 8px 8px 8px 20px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius);
   transition: background 0.3s, border-color 0.3s;
 }
 .nav.is-solid {
@@ -139,7 +139,7 @@ video {
 }
 .nav__links a {
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   color: var(--ink-2);
   transition: color 0.2s, background 0.2s;
 }
@@ -169,7 +169,7 @@ video {
   justify-content: center;
   gap: 8px;
   padding: 12px 20px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   border: 1px solid var(--line-2);
   font-size: 0.93rem;
   font-weight: 500;
@@ -184,7 +184,7 @@ video {
 .btn--fill {
   background: var(--sand);
   border-color: var(--sand);
-  color: #1a1308;
+  color: #15100c;
   font-weight: 600;
 }
 .btn--fill:hover {
@@ -211,7 +211,7 @@ video {
   gap: 10px;
   padding: 6px 14px 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--bg-2);
   font-size: 0.84rem;
   color: var(--ink-2);
@@ -282,12 +282,12 @@ video {
 }
 .sand {
   width: 100%;
-  border-radius: 14px;
-  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.85), 0 0 120px -30px rgba(217, 183, 126, 0.18);
+  border-radius: var(--radius);
+  box-shadow: none;
 }
 .sand canvas {
   display: block;
-  border-radius: 14px;
+  border-radius: var(--radius);
 }
 .hero__caption {
   margin-top: 18px;
@@ -296,7 +296,7 @@ video {
 }
 .hero__caption a {
   color: var(--sand);
-  border-bottom: 1px solid rgba(217, 183, 126, 0.35);
+  border-bottom: 1px solid rgba(242, 184, 75, 0.35);
 }
 
 /* sections */
@@ -366,7 +366,7 @@ video {
   height: 190px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(120% 100% at 0% 0%, #2a241c 0%, var(--surface) 60%);
+  background: var(--surface);
 }
 .hl__visual img {
   width: 100%;
@@ -438,10 +438,10 @@ video {
   transition-delay: calc(var(--i) * 4ms);
 }
 .hl.is-in .dots i {
-  background: rgba(217, 183, 126, 0.75);
+  background: rgba(242, 184, 75, 0.75);
 }
 .hl.is-in .dots i:nth-child(7n + 3) {
-  background: rgba(217, 183, 126, 0.45);
+  background: rgba(242, 184, 75, 0.45);
 }
 
 /* home: roles list */
@@ -504,7 +504,7 @@ video {
   margin-top: 28px;
   padding: 4px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--bg-2);
 }
 .tabs a {
@@ -512,7 +512,7 @@ video {
   align-items: center;
   gap: 8px;
   padding: 9px 18px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--ink-2);
@@ -528,11 +528,11 @@ video {
 }
 .tabs a.is-on {
   background: var(--sand);
-  color: #1a1308;
+  color: #15100c;
   font-weight: 600;
 }
 .tabs a.is-on span {
-  color: rgba(26, 19, 8, 0.85);
+  color: #3f382c;
 }
 
 /* sub pages */
@@ -688,7 +688,7 @@ video {
 }
 .chips li {
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
   font-size: 0.75rem;
@@ -705,7 +705,7 @@ video {
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   border: 1px solid var(--line-2);
   font-size: 0.84rem;
   font-weight: 500;
@@ -719,7 +719,7 @@ video {
 .link--hot {
   background: var(--sand);
   border-color: var(--sand);
-  color: #1a1308;
+  color: #15100c;
   font-weight: 600;
 }
 .link--hot:hover {
@@ -740,7 +740,7 @@ video {
   flex-direction: column;
   justify-content: center;
   padding: 28px;
-  background: radial-gradient(120% 90% at 0% 0%, #2a241c 0%, var(--surface) 55%);
+  background: var(--surface);
 }
 .media--shots {
   min-height: 380px;
@@ -750,10 +750,10 @@ video {
   position: absolute;
   margin: 0;
   border: 1px solid var(--line-2);
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: #15161a;
-  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.85);
+  box-shadow: none;
   transition: transform 0.6s var(--ease);
 }
 .shot img {
@@ -799,7 +799,7 @@ video {
   align-items: center;
   gap: 8px;
   padding: 7px 14px 7px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: rgba(15, 14, 12, 0.85);
   border: 1px solid var(--line-2);
   color: var(--ink);
@@ -817,7 +817,7 @@ video {
   height: 22px;
   border-radius: 50%;
   background: var(--sand);
-  color: #1a1308;
+  color: #15100c;
   font-size: 0.6rem;
   padding-left: 2px;
 }
@@ -827,15 +827,15 @@ video {
 }
 .media--window {
   padding: 22px 24px 20px;
-  background: radial-gradient(120% 100% at 0% 0%, #241f18 0%, var(--surface) 60%);
+  background: var(--surface);
 }
 .window {
   margin: 0;
   border: 1px solid var(--line-2);
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: #0d0e11;
-  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85);
+  box-shadow: none;
   transition: transform 0.5s var(--ease);
 }
 .card:hover .window {
@@ -855,10 +855,10 @@ video {
 }
 .media--sand {
   padding: 22px 22px 14px;
-  background: radial-gradient(120% 100% at 0% 0%, #2a241c 0%, var(--surface) 60%);
+  background: var(--surface);
 }
 .media--sand .sand {
-  box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.9);
+  box-shadow: none;
 }
 .media__note {
   display: block;
@@ -947,7 +947,7 @@ video {
 
 .media--vex {
   padding: 20px 22px 20px;
-  background: linear-gradient(160deg, #241e16, var(--surface) 70%);
+  background: var(--surface);
 }
 .vex__stage {
   display: grid;
@@ -963,7 +963,7 @@ video {
 .vex__shot {
   position: relative;
   margin: 0;
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line-2);
   background: #141210;
@@ -993,7 +993,7 @@ video {
   overflow: hidden;
   text-overflow: ellipsis;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: rgba(15, 14, 12, 0.78);
   backdrop-filter: blur(4px);
   font-family: var(--mono);
@@ -1006,9 +1006,9 @@ video {
   top: 8px;
   right: 8px;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: rgba(15, 14, 12, 0.82);
-  border: 1px solid rgba(217, 183, 126, 0.5);
+  border: 1px solid rgba(242, 184, 75, 0.5);
   color: var(--sand-hi);
   font-family: var(--mono);
   font-size: 0.6rem;
@@ -1054,7 +1054,7 @@ video {
   display: flex;
   flex-direction: column;
   padding: 8px 8px 7px;
-  border-radius: 9px;
+  border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--bg-2);
   opacity: 0;
@@ -1067,8 +1067,8 @@ video {
   transform: none;
 }
 .vex__track li.is-key {
-  border-color: rgba(217, 183, 126, 0.55);
-  background: rgba(217, 183, 126, 0.08);
+  border-color: rgba(242, 184, 75, 0.55);
+  background: rgba(242, 184, 75, 0.08);
 }
 .vex__yr {
   font-family: var(--mono);
@@ -1268,7 +1268,7 @@ video {
   padding: 30px 34px 26px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: radial-gradient(120% 90% at 0% 0%, #2a241c 0%, var(--bg-2) 55%);
+  background: var(--surface);
   max-width: 820px;
 }
 .detail__pair {
@@ -1317,7 +1317,7 @@ video {
   height: 100%;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
   cursor: zoom-in;
@@ -1436,9 +1436,9 @@ video {
 }
 .awards li {
   padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(217, 183, 126, 0.4);
-  background: rgba(217, 183, 126, 0.07);
+  border-radius: var(--radius);
+  border: 1px solid rgba(242, 184, 75, 0.4);
+  background: rgba(242, 184, 75, 0.07);
   color: var(--sand-hi);
   font-size: 0.86rem;
 }
@@ -1451,9 +1451,9 @@ video {
   padding: 5px;
   margin: 8px 0 10px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: var(--bg-2);
-  box-shadow: 0 -24px 0 var(--bg), 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 -24px 0 var(--bg);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -1468,7 +1468,7 @@ video {
   gap: 1px;
   padding: 8px 14px;
   border: 0;
-  border-radius: 11px;
+  border-radius: var(--radius);
   background: none;
   color: var(--ink-2);
   font: inherit;
@@ -1489,10 +1489,10 @@ video {
 }
 .seasonbar button.is-on {
   background: var(--sand);
-  color: #1a1308;
+  color: #15100c;
 }
 .seasonbar button.is-on span {
-  color: rgba(26, 19, 8, 0.85);
+  color: #3f382c;
 }
 .seasons {
   list-style: none;
@@ -1528,8 +1528,8 @@ video {
 .season__meta em {
   font-style: normal;
   padding: 2px 9px;
-  border-radius: 999px;
-  background: rgba(127, 211, 161, 0.12);
+  border-radius: var(--radius);
+  background: rgba(118, 205, 160, 0.14);
   color: var(--good);
 }
 .season__head h2 {
@@ -1616,7 +1616,7 @@ video {
   max-width: min(1100px, 92vw);
   width: auto;
   margin: 0 auto;
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 .lightbox figcaption {
   margin-top: 12px;
@@ -1707,7 +1707,7 @@ video {
   letter-spacing: 0;
   padding: 2px 8px;
   border: 1px solid var(--line-2);
-  border-radius: 999px;
+  border-radius: var(--radius);
   color: var(--ink-3);
 }
 .job__role {

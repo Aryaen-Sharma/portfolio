@@ -1,7 +1,10 @@
 export const profile = {
   name: "Aryaen Sharma",
   school: "Mechatronics Engineering, University of Waterloo",
-  status: "3rd year · Class of 2029 · Open to Fall 2027 co‑ops",
+  status: "3rd year, class of 2029",
+  intro:
+    "I build full-stack apps, test automation and robots. Three software co‑ops so far, and five seasons of competitive VEX robotics before university.",
+  open: "Open to Fall 2027 co‑ops",
   email: "aryaen.sharma21@gmail.com",
   github: "https://github.com/Aryaen-Sharma",
   githubHandle: "Aryaen-Sharma",
@@ -49,7 +52,6 @@ export const software = [
       intro:
         "Users sign up, manage their own issues, comment on them, and view stats. Some issues are marked protected so only an admin can delete them, enforced in the API rather than just the UI.",
       gallery: [
-        { src: "media/issue-dashboard.png", caption: "Dashboard with search, filters, and the protected issues flagged" },
         { src: "media/issue-detail.png", caption: "Issue detail with comments" },
         { src: "media/issue-stats.png", caption: "Stats page, built on a MongoDB aggregation pipeline" },
       ],
@@ -59,7 +61,7 @@ export const software = [
           points: [
             "React 19 (Vite) frontend with React Router, Axios and Recharts. FastAPI backend with Pydantic models, MongoDB Atlas through PyMongo",
             "One Axios instance attaches the JWT to every request and sends the user back to login on a 401",
-            "Passwords are hashed with bcrypt. Tokens carry the user id and an is_admin claim and expire after 20 minutes",
+            "Passwords are hashed with bcrypt. Tokens carry the user ID and an is_admin claim and expire after 20 minutes",
             "Frontend and backend deploy as one Vercel project on a shared domain, so production needs no CORS setup",
           ],
         },
@@ -95,7 +97,7 @@ export const software = [
   {
     slug: "readable",
     name: "ReadAble",
-    kind: "Ignition Hacks 2024 · Team",
+    kind: "Ignition Hacks · Team",
     year: "2024",
     blurb:
       "A reading assistant built at Ignition Hacks. A webcam follows the page, the app reads it aloud and highlights each sentence, and pointing at a word pulls up its definition.",
@@ -144,7 +146,7 @@ export const software = [
   {
     slug: "snowsmart",
     name: "SnowSmart",
-    kind: "HackCanada 2025 · Team",
+    kind: "HackCanada · Team",
     year: "2025",
     blurb:
       "A snow-removal planner built at HackCanada. It pulls live weather data, takes the equipment you have available, and generates a clearing schedule using the Gemini API. Runs in Docker.",
@@ -165,7 +167,7 @@ export const software = [
         "You enter a city and the machinery you have, and SnowSmart turns the current weather into a snow-clearing plan.",
       gallery: [
         { src: "media/snowsmart-weather.jpg", caption: "Live weather fetched for Banff, Canada with equipment inputs ready to schedule" },
-        { src: "media/snowsmart-form.jpg", caption: "City autocomplete and available resources form" },
+        { src: "media/snowsmart-form.jpg", caption: "The form for the city and the equipment you have" },
       ],
       sections: [
         {
@@ -187,7 +189,7 @@ export const software = [
     kind: "Computer vision · Team",
     year: "2024–25",
     blurb:
-      "A wardrobe app that suggests outfits from what you already own. Uses a custom-trained YOLOv8 model to detect clothing via webcam, logs items into your inventory, and recommends outfits based on local weather and style preferences.",
+      "A wardrobe app that suggests outfits from what you already own. A custom-trained YOLOv8 model logs your clothes through the webcam, and the outfits fit the weather and your style.",
     stack: ["Python", "Flask", "YOLOv8", "Groq", "Deepgram", "Pinterest API"],
     media: {
       type: "image",
@@ -211,13 +213,13 @@ export const software = [
             "A custom-trained YOLOv8 model detects clothing when you add new items",
             "Outfit suggestions combine your inventory, live weather from OpenWeatherMap, and your style preferences, with Groq for fast model inference",
             "Deepgram handles voice input and output, and the Pinterest API pulls visual outfit ideas",
-            "Flask serves the web app. It includes a contrast toggle, font-size controls and color-blind filters",
+            "Flask serves the web app. It includes a contrast toggle, font-size controls and colour-blind filters",
           ],
         },
         {
           heading: "Challenges",
           points: [
-            "Pulling reliable color and texture features out of ordinary user photos",
+            "Pulling reliable colour and texture features out of ordinary user photos",
             "The first version was slow, so the model calls were moved to Groq",
             "Connecting the vision model, the recommendation logic and Flask without bottlenecks took several rounds",
           ],
@@ -239,7 +241,7 @@ export const robotics = [
     points: [
       "Separate PID loops for the left and right wheels on a fixed 50 Hz timer",
       "Gains are ROS2 parameters, so they can be tuned live without a rebuild",
-      "kp 1.0 never stopped oscillating; kp 0.15 / ki 0.3 overshoots once, then holds the target",
+      "kp 1.0 never stopped oscillating; kp 0.15, ki 0.3 overshoots once, then holds the target",
     ],
     stack: ["ROS2 Humble", "C++", "Gazebo", "ros2_control"],
     media: { type: "pid", video: "media/pid-demo.mp4" },
@@ -248,7 +250,6 @@ export const robotics = [
       role: "Solo project",
       intro:
         "Most ROS2 tutorials give you a ready-made diff-drive controller, which hides the control math. I wanted to write the loop myself, so I used ros2_control's raw effort controller and had to do the PID on my own.",
-      visual: "pid",
       sections: [
         {
           heading: "How it's built",
@@ -262,8 +263,9 @@ export const robotics = [
         },
         {
           heading: "Tuning",
+          plot: true,
           body: [
-            "kp = 1.0 was far too aggressive. These wheels have very little inertia, so the effort hit the 0.05 Nm clamp almost every cycle and the speed never settled. In the graph above it is still swinging by up to about 18% of the target.",
+            "kp 1.0 was far too aggressive. These wheels have very little inertia, so the effort hit the 0.05 Nm clamp almost every cycle and the speed never settled. In the graph it is still swinging by up to about 18% of the target.",
             "Adding kd made it worse, because the derivative amplified noise in the velocity feedback. What worked was dropping kp so small errors near the target no longer hit the clamp, and letting ki close the rest of the gap. With kp 0.15, ki 0.3 and kd 0, the speed overshoots once and then holds the target. The likely cause of the overshoot is integral windup: both runs hit the clamp while the robot speeds up, but the integral keeps growing. Stopping the integral while clamped is the next fix.",
           ],
         },
@@ -283,18 +285,18 @@ export const robotics = [
     kind: "Embedded · Mechanical · Team",
     year: "2023–24",
     blurb:
-      "A table that draws in sand. Stepper motors drive a magnet along rails under the sand bed, and the magnet drags a steel ball across the surface. An Arduino runs G-code patterns, including writing names.",
+      "A table that draws in sand. Stepper motors drive a magnet along rails under the sand bed, and the magnet drags a steel ball across the surface. An Arduino runs G‑code patterns, including writing names.",
     stack: ["Arduino", "C++", "G-code", "Raspberry Pi", "Stepper motors"],
     media: { type: "sand" },
     links: {},
     detail: {
-      role: "High school project with a partner (Castlebrooke SS)",
+      role: "High school project, built with my partner Krish (Castlebrooke SS)",
       intro:
-        "The ball on top is never touched. Everything happens underneath: a magnet on a motorized rail system pulls it through the sand, so any path you can describe in G-code becomes a drawing.",
+        "The ball on top is never touched. Everything happens underneath: a magnet on a motorized rail system pulls it through the sand, so any path written in G‑code becomes a drawing.",
       gallery: [
         { src: "media/sand-real.jpg", caption: "Finished G-code rosette carved into the real sand bed" },
         { src: "media/sand-draw.webp", caption: "Time-lapse of the real table drawing the pattern", clip: true },
-        { src: "media/sand-name.jpg", caption: "Writing a name (\"Chauhan\") in one continuous path" },
+        { src: "media/sand-name.jpg", caption: "Writing our teacher's name in one continuous path" },
       ],
       sections: [
         {
@@ -316,7 +318,7 @@ export const robotics = [
         {
           heading: "The version on this site",
           body: [
-            "The animation on the home page is a simulation I wrote for this site. It models the sand as a heightmap, so the ball carves a groove and pushes up ridges on either side, and it uses a single-stroke cursive font for the same reason the real table needs one.",
+            "The animation above, and on the home page, is a simulation I wrote for this site. It models the sand as a heightmap, so the ball carves a groove and pushes up ridges on either side, and it uses a single-stroke cursive font for the same reason the real table needs one.",
           ],
         },
       ],
@@ -325,15 +327,15 @@ export const robotics = [
   {
     slug: "vex",
     name: "VEX Robotics: Discobots",
-    kind: "Teams 1104D & 1104X · 2019–2024",
-    year: "5 seasons",
+    kind: "Teams 1104D & 1104X",
+    year: "2019–2024",
     blurb:
       "Five seasons of competitive VEX with Brampton Robotics, as builder, programmer, driver, and later team captain. Seven awards, including Excellence and Tournament Champions, and a trip to the 2023 World Championship.",
     stack: ["VEXcode C++", "PID", "Pneumatics", "Mechanical design"],
     media: { type: "vex" },
     links: {},
     detail: {
-      role: "Builder, programmer, and driver throughout, and team captain",
+      role: "Builder, programmer, and driver throughout, later team captain",
       intro:
         "Every season has a new game, so every season is a new robot. Each one went through several rebuilds: we tested a subsystem, measured it, and replaced it when the numbers said it wasn't good enough.",
       seasons: true,
@@ -348,7 +350,7 @@ export const personal = [
     kind: "Personal app · Web + Android",
     year: "2026",
     blurb:
-      "A lifting tracker for me and a few friends. It works with no signal at the gym, syncs between phones, and pulls watch workouts from Samsung Health.",
+      "A lifting tracker for me and a few friends. It works with no signal at the gym, syncs between phones, and brings in watch workouts from Samsung Health.",
     stack: ["React", "TypeScript", "Hono", "Postgres", "Kotlin", "Playwright"],
     media: { type: "image", video: "media/lelift-demo.mp4", portrait: true, src: "media/lelift-card.webp", alt: "Three LeLift screens: the next workout, logging a set, and the training calendar" },
     links: {},
@@ -365,7 +367,7 @@ export const personal = [
           points: [
             "Every tap saves on the phone first (IndexedDB) and syncs later, so it works offline",
             "React and TypeScript on the front, a Hono API with Postgres behind it, hosted on Vercel",
-            "A small Kotlin Android app opens the site full screen and reads weight, heart rate and calories through Health Connect",
+            "A small Kotlin Android app opens the site full screen and reads weight, heart rate and calories from Samsung Health, through Android's Health Connect",
           ],
         },
         {
@@ -386,7 +388,7 @@ export const personal = [
     blurb:
       "A small replacement for Razer Synapse. It runs my keyboard and mouse: key binds, macros, DPI and lighting. In the background it uses about 6 MB of memory. Synapse, which also does a lot more, used about 900 MB.",
     stack: ["Rust", "Win32 API", "USB HID", "egui"],
-    media: { type: "image", video: "media/razer-demo.mp4", src: "media/razer-lights.webp", alt: "Razer Lite lighting page with a live picture of the keyboard and mouse" },
+    media: { type: "image", video: "media/razer-demo.mp4", src: "media/razer-lights.webp", contain: true, alt: "Razer Lite lighting page with a live picture of the keyboard and mouse" },
     links: {},
     detail: {
       role: "Personal project · I decided what it does, and use it every day on my own keyboard and mouse. Most of the code was written with AI coding tools",
@@ -411,15 +413,15 @@ export const personal = [
           points: [
             "Rust compiles straight to a normal Windows program, with no built-in browser or garbage collector running behind it. That helps keep the background app small",
             "While the app runs, one thread sends all the commands to the keyboard and mouse. The key hooks and the tray icon pass it messages, so two parts of the app don't send to a device at once",
-            "Windows' own functions need Rust's \"unsafe\" code. Device connections are wrapped in a small type that closes them by itself, so they don't get left open",
-            "In tests, the real USB code is swapped for pretend devices when it compiles, so most tests don't need a Razer keyboard plugged in",
+            "Windows' own functions need Rust's \"unsafe\" code. Device connections are wrapped in a small type that closes them automatically, so they don't get left open",
+            "In tests, the real USB code is swapped for mock devices when it compiles, so most tests don't need a Razer keyboard plugged in",
           ],
         },
         {
           heading: "Testing",
           points: [
-            "184 automated tests, including pretend devices that get plugged in and unplugged in random order",
-            "Only my own BlackWidow and DeathAdder Elite were tried for real. Other mice follow the OpenRazer documentation",
+            "184 automated tests, including mock devices that get plugged in and unplugged in random order",
+            "Only my own BlackWidow and DeathAdder Elite have been tested on real hardware. Other mice follow the OpenRazer documentation",
           ],
         },
       ],
@@ -430,6 +432,7 @@ export const personal = [
 export const vexSeasons = [
   {
     id: "tower-takeover",
+    tall: true,
     years: "2019–20",
     game: "Tower Takeover",
     team: "1104D",
@@ -463,6 +466,7 @@ export const vexSeasons = [
   },
   {
     id: "change-up",
+    tall: true,
     years: "2020–21",
     game: "Change Up",
     team: "1104D",
@@ -481,6 +485,7 @@ export const vexSeasons = [
   },
   {
     id: "tipping-point",
+    tall: true,
     years: "2021–22",
     game: "Tipping Point",
     team: "1104D",
@@ -490,11 +495,11 @@ export const vexSeasons = [
     results: [
       "Ontario Provincials, Ottawa: 7th in division, 7–3",
       "190 in driver skills",
-      "Won the round of 16 157–48, lost in the quarter-finals",
+      "Won the round of 16 (157–48), lost in the quarterfinals",
     ],
     photos: [
-      { src: "media/vex/tp-field.webp", caption: "On the field at an Ontario event" },
-      { src: "media/vex/tp-robot.webp", caption: "Building the scoring arm and intake" },
+      { src: "media/vex/tp-field.webp", pos: "50% 28%", caption: "Mid-build on the practice field" },
+      { src: "media/vex/tp-robot.webp", pos: "50% 40%", caption: "Close-up of a joint while building" },
     ],
   },
   {
@@ -511,7 +516,7 @@ export const vexSeasons = [
       "Mississauga, Dec 2022: **Tournament Semifinalists** and **Judges Award**",
       "Brampton Robotics qualifier, Jan 2023: **Innovate Award**",
       "Brampton Robotics qualifier, Feb 2023: **Tournament Champions**, won the final 153–0, 2nd in skills",
-      "Ontario Provincials: 9th, 6–1, out in the quarter-finals",
+      "Ontario Provincials: 9th, 6–1, out in the quarterfinals",
       "**2023 VEX World Championship**, Dallas: Math division, 5–5, round of 16",
     ],
     photos: [
@@ -535,7 +540,7 @@ export const vexSeasons = [
       "My last season and the one with the most iteration. The notebook logs five rounds of improvements, and almost every change was backed by a timed test.",
     robot: [
       "Drive went from 4 motors to 6, then to 600 rpm cartridges geared 48:36 (450 rpm). Full-field time dropped from 1.9 s to 1.53 s",
-      "Delivery went from a bulky catapult (50.9 s to launch 44 triballs) to a compact catapult (30.5 s), then to a lighter slapper (24.8 s) to save weight for a hang",
+      "Delivery went from a bulky catapult (50.9 s to launch 44 triballs) to a compact catapult (30.5 s), then to a lighter slapper (24.8 s) to save weight for a hang",
       "The intake was rebuilt three times, from 23 to 32 triballs a minute, and the last version stopped jamming",
       "Pneumatic wings, then a pneumatic side arm that both descores the corner and hangs. Later a 3-piston C-tier hang",
       "Autonomous used PID turning and driving on an inertial sensor, with a limit switch to tell when the catapult was ready",
@@ -552,15 +557,15 @@ export const vexSeasons = [
       "Ontario Provincials: 322 combined skills, out in the round of 16",
     ],
     photos: [
-      { src: "media/vex/ou-hero.webp", caption: "1104D at Ontario Provincials: flex-wheel intake, pneumatic tank, and wedge skirts" },
+      { src: "media/vex/ou-hero.webp", pos: "50% 35%", caption: "1104D at Ontario Provincials: flex-wheel intake, pneumatic tank, and wedge skirts" },
       { src: "media/vex/ou-launch.webp", caption: "At the elevation bar during the LAUNCH Signature Event in Cleveland" },
       { src: "media/vex/ou-awards.webp", caption: "Excellence Award and Robot Skills Champion trophies next to 1104D, Sudbury 2024" },
       { src: "media/vex/ou-run.webp", fullSrc: "media/vex/ou-run-portrait.webp", caption: "Full-field practice run: intaking across the field and popping both pneumatic wings to score", clip: true },
       { src: "media/vex/ou-push.webp", caption: "Rapid-firing triballs across the field during match-load testing", clip: true },
       { src: "media/vex/ou-teams.webp", caption: "In the pits alongside our sister team, 1104X" },
-      { src: "media/vex/ou-front.webp", caption: "6-motor 450 rpm drivetrain and C-channel belly pan from underneath" },
+      { src: "media/vex/ou-front.webp", pos: "50% 68%", caption: "6-motor 450 rpm drivetrain and C-channel belly pan from underneath" },
       { src: "media/vex/ou-catapult-sketch.webp", caption: "Catapult sketch from the engineering notebook" },
-      { src: "media/vex/ou-pid-code.webp", caption: "Turning PID from our autonomous code" },
+      { src: "media/vex/ou-pid-code.webp", pos: "0 25%", caption: "Turning PID from our autonomous code" },
     ],
   },
 ];
@@ -577,6 +582,7 @@ export const vexAwards = [
 export const experience = [
   {
     id: "super",
+    short: "Full-stack product work, starting January 2027.",
     company: "Super.com",
     role: "Software Engineering Intern, Product (Full Stack)",
     period: "Jan – Apr 2027",
@@ -586,6 +592,7 @@ export const experience = [
   },
   {
     id: "enginess",
+    short: "End-to-end test suite of 200+ Playwright tests for CarJiffy, a consumer car-buying platform.",
     company: "Enginess",
     role: "Software Developer (Co-op)",
     period: "May – Aug 2026",
@@ -593,7 +600,7 @@ export const experience = [
     summary: "Built the end-to-end test suite for CarJiffy, a consumer car-buying platform.",
     points: [
       "Built and maintained CarJiffy's frontend E2E suite from scratch: **200+ Playwright tests** across **42 modules** of the consumer site and its admin portal",
-      "Covered the full purchase flow, from trade-in to payment, with checks against the MSSQL data. It runs on both QA and production",
+      "Covered the full purchase flow, from trade-in to payment, with checks against the MSSQL data, on both QA and production",
       "Automated the one-time-code login in tests, so the suite signs in without a person or a real inbox",
       "Built a Claude skill with MCP tooling that generates narrated client demo and training videos",
     ],
@@ -601,6 +608,7 @@ export const experience = [
   },
   {
     id: "bell-2",
+    short: "Callback and appointment booking for customer service agents, built in ServiceNow.",
     company: "Bell Canada",
     role: "Software Developer (Co-op)",
     period: "Sep – Dec 2025",
@@ -617,6 +625,7 @@ export const experience = [
   },
   {
     id: "bell-1",
+    short: "50+ API tests and telemetry validation on two internal services.",
     company: "Bell Canada",
     role: "Software Developer (Co-op)",
     period: "Jan – Apr 2025",
@@ -625,8 +634,8 @@ export const experience = [
     summary: "Test automation and telemetry validation on two internal services.",
     points: [
       "Learned Robot Framework on the job and wrote **50+ automated API tests** across two services",
-      "Validated telemetry ingestion from Azure Event Hub into Azure Data Explorer with Python",
-      "Designed a new ADX table in KQL to speed up the team's queries",
+      "Validated telemetry ingestion from Azure Event Hub into the database with Python",
+      "Designed a new Azure Data Explorer table in KQL to speed up the team's queries",
       "Automated page-load checks with Puppeteer and built a proof of concept for automated PDF generation",
     ],
     stack: ["Robot Framework", "Python", "Azure Data Explorer", "KQL", "Puppeteer"],
@@ -649,37 +658,43 @@ export const experience = [
 export const highlights = [
   {
     href: "#/projects/software/issue-tracker",
-    kind: "Software project",
     title: "Issue Tracker",
-    text: "Full-stack app with role-based permissions enforced in the API, covered by pytest and Playwright tests.",
-    image: "media/issue-dashboard.png",
+    text: "Full-stack bug tracker in FastAPI and React, with a live demo and 225 backend tests.",
+    video: "media/issue-home.mp4",
   },
   {
     href: "#/projects/robotics/pid-sim-bot",
-    kind: "Robotics project",
     title: "PID-Sim-Bot",
-    text: "A ROS2 robot in Gazebo with my own C++ PID wheel controller instead of the stock diff-drive plugin.",
-    visual: "pid",
+    text: "A ROS2 robot running the wheel speed controller I wrote in C++. This is its real recorded speed.",
+    plot: true,
   },
   {
-    href: "#/projects/personal/razer-lite",
-    kind: "Personal app",
-    title: "Razer Lite",
-    text: "A tiny replacement for Razer Synapse that I use every day for my key binds, macros and lighting.",
-    image: "media/razer-lights.webp",
+    href: "#/projects/robotics/sand-table",
+    title: "Magic Sand Art Table",
+    text: "Motors under the sand move a magnet, and the magnet drags the ball.",
+    image: "media/sand-real.jpg",
+    alt: "A flower pattern drawn in sand by a steel ball, inside a wooden frame",
   },
   {
-    href: "#/experience/enginess",
-    kind: "Co-op at Enginess",
-    title: "Playwright E2E suite",
-    text: "Built and maintained a suite of 200+ tests across 42 modules of a car-buying platform. Runs against QA and production.",
-    visual: "tests",
+    href: "#/projects/robotics/vex",
+    title: "VEX Robotics",
+    text: "Five seasons, seven awards and a trip to the 2023 World Championship. I built, coded and drove.",
+    image: "media/vex/ou-hero.webp",
+    alt: "Our 2024 competition robot",
   },
+];
+
+export const more = [
+  { href: "#/projects/personal/lelift", title: "LeLift", text: "Gym tracker that works with no signal", year: "2026" },
+  { href: "#/projects/personal/razer-lite", title: "Razer Lite", text: "My own small replacement for Razer Synapse", year: "2026" },
+  { href: "#/projects/software/fitcheck", title: "FitCheck", text: "Scans your clothes with a webcam and suggests outfits", year: "2024–25" },
+  { href: "#/projects/software/snowsmart", title: "SnowSmart", text: "Plans snow clearing from live weather", year: "2025" },
+  { href: "#/projects/software/readable", title: "ReadAble", text: "Reads a page aloud and explains the word you point at", year: "2024" },
 ];
 
 export const skills = [
   { group: "Languages", items: ["Python", "C++", "TypeScript", "JavaScript", "SQL", "KQL"] },
-  { group: "Web & testing", items: ["React", "Node", "FastAPI", "Playwright", "pytest", "Robot Framework"] },
+  { group: "Web & testing", items: ["React", "Node", "FastAPI", "Flask", "Playwright", "pytest", "Robot Framework"] },
   { group: "Robotics", items: ["ROS2", "Gazebo", "Arduino", "Raspberry Pi", "OpenCV", "SOLIDWORKS"] },
-  { group: "Infra", items: ["Git", "Docker", "GitHub Actions", "GitLab CI", "Azure", "MongoDB", "MSSQL"] },
+  { group: "Infra", items: ["Git", "Linux", "Docker", "GitHub Actions", "GitLab CI", "Azure", "MongoDB", "MSSQL"] },
 ];

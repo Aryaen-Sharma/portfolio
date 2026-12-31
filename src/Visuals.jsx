@@ -22,19 +22,18 @@ function useInView(threshold = 0.35) {
 }
 
 const W = 520;
-const H = 260;
 const PAD = { l: 44, r: 16, t: 20, b: 34 };
 const T_END = 5.5;
 
 const x = (t) => PAD.l + (t / T_END) * (W - PAD.l - PAD.r);
-const y = (v) => PAD.t + (1 - v / 1.4) * (H - PAD.t - PAD.b);
 
-const curve = (run) => run.map(([t, v], i) => `${i ? "L" : "M"}${x(t).toFixed(1)},${y(v).toFixed(1)}`).join("");
-
-export function PidPlot({ compact = false }) {
+// H is the height of the drawing for a width of 520
+export function PidPlot({ H = 260 }) {
   const [ref, seen] = useInView();
+  const y = (v) => PAD.t + (1 - v / 1.3) * (H - PAD.t - PAD.b);
+  const curve = (run) => run.map(([t, v], i) => `${i ? "L" : "M"}${x(t).toFixed(1)},${y(v).toFixed(1)}`).join("");
   return (
-    <figure className={`pid${seen ? " is-on" : ""}${compact ? " pid--compact" : ""}`} ref={ref}>
+    <figure className={`pid${seen ? " is-on" : ""}`} ref={ref}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Wheel speed after a step to 0.15 m/s, recorded in Gazebo: kp 1.0 keeps oscillating, the tuned gains overshoot once and then hold the target">
         {[0, 0.5, 1, 1.25].map((v) => (
           <g key={v}>
@@ -51,7 +50,7 @@ export function PidPlot({ compact = false }) {
           5.5 s
         </text>
         <text x={PAD.l} y={H - 10} className="pid__tick">
-          wheel velocity / target, recorded in Gazebo
+          wheel speed / target, from Gazebo
         </text>
       </svg>
       <figcaption>
@@ -59,7 +58,7 @@ export function PidPlot({ compact = false }) {
           <i className="sw sw--bad" /> kp 1.0: keeps oscillating
         </span>
         <span>
-          <i className="sw sw--good" /> kp 0.15 · ki 0.3: overshoots once, then holds
+          <i className="sw sw--good" /> kp 0.15, ki 0.3: overshoots once, then holds
         </span>
       </figcaption>
     </figure>
@@ -68,49 +67,33 @@ export function PidPlot({ compact = false }) {
 
 const BASE = import.meta.env.BASE_URL;
 
-const SEASONS = [
-  { year: "19–20", game: "Tower Takeover" },
-  { year: "20–21", game: "Change Up" },
-  { year: "21–22", game: "Tipping Point" },
-  { year: "22–23", game: "Spin Up", note: "Worlds" },
-  { year: "23–24", game: "Over Under", note: "Excellence" },
-];
-
-export function VexSeasons() {
-  const [ref, seen] = useInView(0.1);
+// A looping picture, with a still one for people who turned motion off
+export function Moving({ src, ...rest }) {
   return (
-    <div className={`vex${seen ? " is-on" : ""}`} ref={ref}>
-      <div className="vex__stage">
-        <figure className="vex__shot vex__shot--lead">
-          <img src={`${BASE}media/vex/ou-hero.webp`} alt="1104D Over Under robot" loading="lazy" />
-          <figcaption>1104D · Over Under</figcaption>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcSet={`${BASE}${src.replace(".webp", "-still.webp")}`} />
+      <img src={`${BASE}${src}`} loading="lazy" {...rest} />
+    </picture>
+  );
+}
+
+export function VexPhotos() {
+  return (
+    <div className="vex__stage">
+      <figure className="vex__shot vex__shot--lead">
+        <img src={`${BASE}media/vex/ou-hero.webp`} alt="1104D Over Under robot" loading="lazy" />
+        <figcaption>1104D · Over Under</figcaption>
+      </figure>
+      <div className="vex__side">
+        <figure className="vex__shot">
+          <img src={`${BASE}media/vex/su-1104x.webp`} alt="1104X Spin Up robot" loading="lazy" />
+          <figcaption>Worlds 2023</figcaption>
         </figure>
-        <div className="vex__side">
-          <figure className="vex__shot">
-            <img src={`${BASE}media/vex/su-1104x.webp`} alt="1104X Spin Up robot" loading="lazy" />
-            <figcaption>1104X · Worlds</figcaption>
-          </figure>
-          <figure className="vex__shot vex__shot--clip">
-            <img src={`${BASE}media/vex/ou-run.webp`} alt="Full-field practice run: intaking across the field and popping pneumatic wings to score" loading="lazy" />
-          </figure>
-        </div>
+        <figure className="vex__shot vex__shot--clip">
+          <Moving src="media/vex/ou-run.webp" alt="Full-field practice run: intaking across the field and popping pneumatic wings to score" />
+          <figcaption>Practice run</figcaption>
+        </figure>
       </div>
-      <div className="vex__head">
-        <div className="vex__big">
-          <strong>7</strong>
-          <span>awards across 5 seasons</span>
-        </div>
-        <span className="vex__sub">Worlds 2023 · Excellence 2024</span>
-      </div>
-      <ol className="vex__track">
-        {SEASONS.map((s, i) => (
-          <li key={s.year} style={{ "--i": i }} className={s.note ? "is-key" : ""}>
-            <span className="vex__yr">{s.year}</span>
-            <span className="vex__game">{s.game}</span>
-            {s.note && <span className="vex__note">{s.note}</span>}
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }
