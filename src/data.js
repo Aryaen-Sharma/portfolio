@@ -350,7 +350,7 @@ export const personal = [
     kind: "Personal app · Web + Android",
     year: "2026",
     blurb:
-      "A lifting tracker for me and a few friends. It works with no signal at the gym, syncs between phones, and brings in watch workouts from Samsung Health.",
+      "A lifting tracker for me and a few friends. It works with no signal at the gym, syncs between phones, and brings in workouts, heart rate and steps from Samsung Health.",
     stack: ["React", "TypeScript", "Hono", "Postgres", "Kotlin", "Playwright"],
     media: { type: "image", video: "media/lelift-demo.mp4", portrait: true, src: "media/lelift-card.webp", alt: "Three LeLift screens: the next workout, logging a set, and the training calendar" },
     links: {},
@@ -360,6 +360,8 @@ export const personal = [
         "I wanted a gym app where logging a set takes one tap, even with no signal. It's invite-only, so there's no public demo. The screenshots use made-up data.",
       gallery: [
         { src: "media/lelift-card.webp", caption: "The next workout, logging a set with last time's numbers filled in, and the training calendar" },
+        { src: "media/lelift-health.webp", caption: "Goals, what the day burned so far, and heart rate with a dot per set" },
+        { src: "media/lelift-looks.webp", caption: "The same set in 4 of the 14 looks" },
       ],
       sections: [
         {
@@ -367,13 +369,22 @@ export const personal = [
           points: [
             "Every tap saves on the phone first (IndexedDB) and syncs later, so it works offline",
             "React and TypeScript on the front, a Hono API with Postgres behind it, hosted on Vercel",
-            "A small Kotlin Android app opens the site full screen and reads weight, heart rate and calories from Samsung Health, through Android's Health Connect",
+            "A small Kotlin Android app opens the site full screen and reads weight, body fat, steps, heart rate and workouts from Samsung Health, through Android's Health Connect",
+          ],
+        },
+        {
+          heading: "Calories and steps",
+          points: [
+            "The calories of a day are estimated from weight, body fat, steps and workouts, with numbers from studies that measured what people really burn",
+            "That's still about 17% off for one person, so the app shows a range instead of one exact-looking number",
+            "At first it showed about half my steps. Health Connect was rounding every 15 minutes down, and spreading a whole-day record over hours that hadn't happened yet. The app now corrects the pieces with the day's total",
           ],
         },
         {
           heading: "Testing",
           points: [
-            "498 unit and server tests, and 306 Playwright tests at phone size",
+            "612 unit and server tests, and 335 Playwright tests at phone size",
+            "The Android app is tested on an emulator with the real Health Connect, including that step bug",
             "A stress test lets three phones change the same workouts with dropped requests and server errors, then checks that all three end up the same",
           ],
         },
