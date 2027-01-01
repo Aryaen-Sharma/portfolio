@@ -353,11 +353,11 @@ export const personal = [
       "A lifting tracker for me and a few friends. It works with no signal at the gym, syncs between phones, and brings in workouts, heart rate and steps from Samsung Health.",
     stack: ["React", "TypeScript", "Hono", "Postgres", "Kotlin", "Playwright"],
     media: { type: "image", video: "media/lelift-demo.mp4", portrait: true, src: "media/lelift-card.webp", alt: "Three LeLift screens: the next workout, logging a set, and the training calendar" },
-    links: {},
+    links: { live: "https://lelift-demo.vercel.app" },
     detail: {
       role: "Personal project · I decided what it does and how it should work, and test it in my own workouts. Most of the code was written with AI coding tools",
       intro:
-        "I wanted a gym app where logging a set takes one tap, even with no signal. It's invite-only, so there's no public demo. The screenshots use made-up data.",
+        "I wanted a gym app where logging a set takes one tap, even with no signal. The real app is invite-only, so the demo is the same app with made-up workouts and friends. Nothing you do in it leaves your browser.",
       gallery: [
         { src: "media/lelift-card.webp", caption: "The next workout, logging a set with last time's numbers filled in, and the training calendar" },
         { src: "media/lelift-health.webp", caption: "Goals, what the day burned so far, and heart rate with a dot per set" },
